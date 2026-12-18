@@ -1435,6 +1435,166 @@ body.rm #flm i,body.rm #flm .smk{animation:none!important;transition:none}
 .bxnav .nf.gen8{border-style:dashed}
 .bx-mode{margin-right:6px}
 @media (max-width:719px){.bxnav .nav{left:auto;right:8px;width:min(280px,calc(100vw - 16px));bottom:auto}.bk-a{flex-direction:column;gap:0}.bk-ib{width:32px;height:30px}}
+
+/* ================= v9 · ENGINE A9 ================= */
+/* chạm: không kéo-để-tải-lại, không vuốt-lùi trang của trình duyệt khi vuốt thẻ */
+html,body{overscroll-behavior-y:contain;overscroll-behavior-x:none}
+#stage .cards{will-change:auto}
+/* trạng thái lưu file trên thanh trên */
+.libst{display:inline-flex;align-items:center;gap:7px;height:30px;padding:0 11px 0 10px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--text-2);font:500 12.5px var(--font);cursor:pointer;flex:none;white-space:nowrap;max-width:230px;transition:border-color .2s,color .2s,background .2s}
+.libst:hover{border-color:var(--text-3);color:var(--text)}
+.libst .libt{overflow:hidden;text-overflow:ellipsis}
+.libd{width:8px;height:8px;border-radius:50%;background:var(--text-3);flex:none;transition:background .2s}
+.libst.ok .libd,.libp-s.ok .libd{background:var(--pos)}
+.libst.ok{color:var(--text-3)}
+.libst.busy .libd,.libp-s.busy .libd{background:var(--accent);animation:libpulse 1s ease-in-out infinite}
+.libst.warn,.libst.none{border-color:color-mix(in srgb,var(--star) 55%,var(--line));color:var(--star);background:color-mix(in srgb,var(--star) 9%,var(--surface))}
+.libst.warn .libd,.libp-s.warn .libd{background:var(--star)}
+.libst.none{border-style:dashed}
+.libst.none .libd{background:transparent;border:1.5px solid var(--star)}
+.libst.err{border-color:color-mix(in srgb,var(--neg) 60%,var(--line));color:var(--neg);background:color-mix(in srgb,var(--neg) 9%,var(--surface))}
+.libst.err .libd,.libp-s.err .libd{background:var(--neg)}
+.libst.ro .libd,.libp-s.ro .libd{background:var(--mix)}
+.libst.na{color:var(--text-3)}
+@keyframes libpulse{50%{opacity:.35}}
+@media (max-width:640px){.libst.ok .libt,.libst.busy .libt,.libst.na .libt,.libst.ro .libt{display:none}.libst.ok,.libst.busy,.libst.na,.libst.ro{padding:0 10px}}
+@media (prefers-reduced-motion:reduce){.libst.busy .libd{animation:none}}
+/* Settings → Storage */
+.libp{display:flex;flex-direction:column;gap:12px;min-width:min(560px,82vw)}
+.libp-s{display:grid;grid-template-columns:auto 1fr;gap:3px 10px;align-items:center;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+.libp-s b{font-size:15px}
+.libp-s span{grid-column:2;font-size:12.5px;color:var(--text-3);line-height:1.45}
+.libp-s.err{border-color:color-mix(in srgb,var(--neg) 45%,var(--line))}
+.libp-s.warn{border-color:color-mix(in srgb,var(--star) 45%,var(--line))}
+.libp-g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.libp-g>div{display:flex;flex-direction:column;gap:2px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;min-width:0}
+.libp-g span{font-size:11.5px;color:var(--text-3)}
+.libp-g b{font-size:13.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.libp-a{display:flex;flex-wrap:wrap;gap:8px}
+.libp-l{display:flex;flex-direction:column;gap:6px;max-height:min(300px,40vh);overflow:auto}
+.libp-r{display:flex;align-items:center;gap:8px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+.libp-r>div{display:flex;flex-direction:column;min-width:0}
+.libp-r>div b{font-size:13.5px}
+.libp-r>div span{font-size:12px;color:var(--text-3);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.libp-n{margin:0;font-size:12.5px;line-height:1.5;color:var(--text-3)}
+@media (max-width:560px){.libp-g{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* nút ⚙ Settings gập/mở (Multiple choice · Exam bank) */
+.cfg9{display:flex;align-items:center;gap:9px;width:100%;height:42px;margin-top:16px;padding:0 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--text);font:500 14px var(--font);cursor:pointer;text-align:left;position:relative;transition:border-color .16s,background .16s}
+.cfg9:hover{border-color:var(--text-3)}
+.cfg9.on{border-color:color-mix(in srgb,var(--accent) 50%,var(--line));background:color-mix(in srgb,var(--accent) 7%,var(--bg))}
+.cfg9 .gi{font-size:16px;color:var(--text-2);transition:transform .35s cubic-bezier(.3,1.3,.5,1)}
+.cfg9.on .gi{transform:rotate(90deg);color:var(--accent)}
+.cfg9 .cfg-l{font-weight:600;flex:none}
+.cfg9 .cfg-s{flex:1;min-width:0;font-size:12.5px;color:var(--text-3);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cfg9.on .cfg-s{visibility:hidden}
+.cfg9 .car{flex:none;color:var(--text-3);transition:transform .25s}
+.cfg9.on .car{transform:rotate(180deg)}
+.cfg-ok{position:absolute;right:38px;font-size:12px;color:var(--pos);background:var(--bg);padding:0 6px;animation:cfgok 1.3s ease forwards}
+@keyframes cfgok{0%{opacity:0;transform:translateY(3px)}15%,70%{opacity:1;transform:none}100%{opacity:0}}
+.ms-cfg{display:grid;grid-template-rows:0fr;transition:grid-template-rows .3s cubic-bezier(.22,.8,.24,1),opacity .25s;opacity:0}
+.ms-cfg.open{grid-template-rows:1fr;opacity:1}
+.ms-cfg-in{overflow:hidden;min-height:0}
+.ms-cfg.open .ms-cfg-in{overflow:visible}
+.ms-cfg:not(.open) .ms-cfg-in{visibility:hidden;transition:visibility 0s .3s}
+@media (prefers-reduced-motion:reduce){.ms-cfg{transition:none}}
+.mc-card.ms .end-a{margin-top:18px}
+.btn.go9{height:44px;padding:0 30px;font-size:15px;font-weight:600;letter-spacing:.02em}
+/* LEARN / EXAM: chữ hoa, mỗi chế độ một màu */
+.seg.ke9 button{text-transform:uppercase;letter-spacing:.09em;font-weight:700}
+.seg.ke9 .k-learn{color:color-mix(in srgb,#34C29A 70%,var(--text-3))}
+.seg.ke9 .k-exam{color:color-mix(in srgb,#F0784A 70%,var(--text-3))}
+.seg.ke9 .k-learn.on{background:color-mix(in srgb,#34C29A 22%,var(--surface));color:#8BE6C8;box-shadow:inset 0 0 0 1px color-mix(in srgb,#34C29A 60%,transparent)}
+.seg.ke9 .k-exam.on{background:color-mix(in srgb,#F0784A 22%,var(--surface));color:#FFB394;box-shadow:inset 0 0 0 1px color-mix(in srgb,#F0784A 60%,transparent)}
+.seg.ke9 .k-learn:not(.on):hover{color:#8BE6C8}
+.seg.ke9 .k-exam:not(.on):hover{color:#FFB394}
+
+/* kho đề dạng bảng */
+.bk-act{display:flex;align-items:center;gap:10px;margin-top:14px;flex-wrap:wrap}
+.bk-act .btn.pri{height:42px;flex:none}
+.bk-act .cfg9{margin-top:0;flex:1;min-width:220px;width:auto}
+.bk-h .ms-cfg-in>*:first-child{margin-top:14px}
+.bk-hint{margin:10px 0 0}
+.bk-lg{display:flex;align-items:center;gap:12px;margin-top:12px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+.bk-lg b{font-size:13px}
+.bk-lg p{margin:2px 0 0;font-size:12.5px;color:var(--text-3);line-height:1.45}
+.bk-lg .bk-rw{flex:none}
+.bk-l.bk9{gap:0;border:1px solid var(--line);border-radius:16px;background:var(--surface);overflow:hidden}
+.bk9 .bk-hd,.bk9 .bk-r{display:grid;grid-template-columns:40px minmax(0,1fr) 56px 38px 38px 42px;align-items:center;column-gap:4px}
+.bk9 .bk-hd{padding:8px 8px 7px 6px;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--text-3);background:var(--bg);border-bottom:1px solid var(--line)}
+.bk9 .bk-hd>span{text-align:center}
+.bk9 .bk-hd>span:nth-child(2){text-align:left;padding-left:10px}
+.bk9 .bk-r{padding:4px 8px 4px 6px;border:0;border-radius:0;border-top:1px solid var(--line);background:none;box-shadow:none}
+.bk9 .bk-hd+.bk-r{border-top:0}
+.bk9 .bk-r:hover,.bk9 .bk-r.kf{background:color-mix(in srgb,var(--surface) 70%,#000);box-shadow:inset 3px 0 0 var(--accent)}
+.bk9 .bk-r>span{display:grid;place-items:center}
+.bk9 .bk-main{padding:9px 10px}
+.bk9 .bk-t{display:inline-block;max-width:100%;cursor:text;border-radius:6px;padding:1px 4px;margin:-1px -4px;outline:none;transition:background .15s,color .15s}
+.bk9 .bk-t:hover{background:var(--surface-2);text-decoration:underline dashed color-mix(in srgb,var(--text-3) 70%,transparent);text-underline-offset:4px}
+.bk9 .bk-t:focus-visible{box-shadow:0 0 0 2px var(--accent)}
+.bk9 .bk-t.ed{display:block;padding:0;margin:0;background:none;text-decoration:none}
+.bk-ti{width:100%;font:inherit;font-size:15px;font-weight:600;color:var(--text);background:var(--bg);border:1px solid var(--accent);border-radius:8px;padding:5px 8px;outline:none;box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 22%,transparent)}
+.bk-go{width:34px;height:34px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--text-2);font-size:12px;cursor:pointer;display:grid;place-items:center;padding:0 0 0 2px;transition:background .15s,color .15s,border-color .15s}
+.bk-go:hover,.bk9 .bk-r.kf .bk-go{border-color:var(--accent);color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,var(--bg))}
+/* vòng tiến độ hai cung */
+.bk-rw{position:relative;width:46px;height:46px;display:grid;place-items:center;cursor:pointer;justify-self:center}
+.bk-ring{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.bk-ring circle{fill:none;stroke-width:3.8;stroke-linecap:butt;transition:stroke-dasharray .5s cubic-bezier(.22,.8,.24,1)}
+.bk-ring .tr{stroke:var(--surface-2)}
+.bk-ring .tr.s{stroke:color-mix(in srgb,var(--star) 20%,var(--surface-2))}
+.bk-ring .tr.u{stroke:color-mix(in srgb,#3A9AD9 20%,var(--surface-2))}
+.bk-ring .fl.s{stroke:var(--star)}
+.bk-ring .fl.u{stroke:#3A9AD9}
+.bk-ring .tk{stroke:var(--text-2);stroke-width:1.1;stroke-linecap:round}
+.bk-rn{position:relative;display:flex;flex-direction:column;align-items:center;line-height:1;font-variant-numeric:tabular-nums;pointer-events:none}
+.bk-rn b{font-size:11.5px;font-weight:700;color:var(--text)}
+.bk-rn i{font-style:normal;font-size:8.5px;color:var(--text-3);margin-top:1px}
+.bk9 .bk-r.done .bk-rn b{color:var(--pos)}
+@media (max-width:560px){
+ .bk9 .bk-hd,.bk9 .bk-r{grid-template-columns:34px minmax(0,1fr) 48px 32px 32px}
+ .bk9 .bk-hd>span:last-child,.bk9 .bk-r>span:last-child{display:none}
+ .bk9 .bk-main{padding:8px 4px}
+ .bk-rw{width:42px;height:42px}
+ .bk-act .cfg9{min-width:0;flex-basis:100%}
+}
+
+/* hộp điều hướng: câu ★ tô theo dạng */
+.bxnav .nc.stc{--stcm:color-mix(in srgb,var(--stc) 55%,var(--line))}
+.bxnav .nc.stc:not(.ok):not(.bad):not(.done){background:color-mix(in srgb,var(--stc) 13%,var(--surface));border-color:var(--stcm);color:var(--text-2)}
+.bxnav .nc.stc.star8{border-color:var(--stcm)}
+.bxnav .nc.stc .st8{color:var(--stc)}
+.bxnav .nc.stc.ok,.bxnav .nc.stc.bad,.bxnav .nc.stc.done{box-shadow:inset 0 -3px 0 color-mix(in srgb,var(--stc) 80%,transparent)}
+.bxnav .nc.stc.cur{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent),inset 0 -3px 0 color-mix(in srgb,var(--stc) 80%,transparent)}
+.nlg9{display:flex;flex-wrap:wrap;gap:5px 12px;padding:9px 2px 2px;margin-top:2px;border-top:1px solid var(--line);font-size:11.5px;color:var(--text-2)}
+.nlg9-h{width:100%;font-size:10.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--text-3)}
+.nlg9-i{display:inline-flex;align-items:center;gap:6px;max-width:100%;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nlg9-i i{width:10px;height:10px;border-radius:3px;flex:none}
+
+/* thẻ công thức: Định nghĩa → Công thức → Biến số */
+.dfs.fx9 .r9-def .df-l{color:color-mix(in srgb,var(--mix) 80%,var(--text-3))}
+.dfs.fx9 .r9-fx .df-l{color:color-mix(in srgb,var(--accent) 75%,var(--text-3))}
+.dfs.fx9 .r9-var .df-l{color:color-mix(in srgb,var(--pos) 75%,var(--text-3))}
+.dfs.fx9 .r9-var .df-h{width:100%}
+.df.a9 .df-t{color:color-mix(in srgb,var(--text) 86%,var(--text-3))}
+.a9c{flex:none;font-size:9.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:1px 6px;border:1px dashed var(--text-3);border-radius:999px;color:var(--text-3);cursor:help}
+.vg{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:.32em .75em;align-items:baseline;font-size:calc(var(--dft,31px) * .88);line-height:1.4}
+.vg.u3{grid-template-columns:max-content minmax(0,1fr) auto}
+.vg-s{white-space:nowrap;color:var(--text)}
+.vg-d{min-width:0;color:var(--text)}
+.vg-u{max-width:9em;color:var(--text-2);font-size:.86em;overflow-wrap:anywhere;text-align:left;padding-left:.6em;border-left:1px solid var(--line)}
+.vg-x{grid-column:1/-1;color:var(--text-2)}
+.vg-uh{margin-left:auto;flex:none;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--text-3)}
+.cards:not(.c1) .vg{font-size:calc(var(--dft,31px) * .9)}
+@media (max-width:520px){.vg{column-gap:.55em}.vg-u{max-width:6.5em}}
+.hv9 h3{color:var(--accent)}
+#barMain .libst{margin-right:calc(var(--dialR) - 26px)}
+@media (max-width:719px){#barMain .libst{margin-right:calc(var(--dialR) * .62)}}
+.libst.ok.pend .libd{background:color-mix(in srgb,var(--pos) 45%,var(--accent))}
+.bk-h .bk-hint{font-size:12.5px;line-height:1.5;color:var(--text-3)}
+.bk9 .bk-hd{font-size:10px;letter-spacing:.03em}
+.bk9 .bk-hd,.bk9 .bk-r{grid-template-columns:40px minmax(0,1fr) 64px 40px 40px 44px}
+@media (max-width:560px){.bk9 .bk-hd,.bk9 .bk-r{grid-template-columns:34px minmax(0,1fr) 56px 34px 34px}}
+@media (max-width:719px){#barMain .libst{margin-right:calc(var(--dialR) - 6px)}#barMain .libst.na,#barMain .libst.ok:not(.pend){display:none}}
 </style>
 </head>
 <body class="m-flash">
@@ -1680,7 +1840,7 @@ function importMerge(deck){const nd=normDeck(deck);if(!nd.cards.length){toast('T
 function importRestore(deck,st){const nd=normDeck(deck);if(!nd.cards.length){toast('This deck has no cards');return}save();
  LS.set(K.data(nd.slug),nd);LS.set(K.st(nd.slug),normST(st?JSON.parse(JSON.stringify(st)):null));addCat(nd);loadDeck(nd.slug);renderAll();toast(`Restored "${nd.title}"`)}
 function pickFile(){const f=$('#file');f.value='';f.click()}
-async function onFile(file){if(!file)return;let j;try{j=JSON.parse(await file.text())}catch(e){toast('Not a valid JSON file');return}
+async function onFile8(file){if(!file)return;let j;try{j=JSON.parse(await file.text())}catch(e){toast('Not a valid JSON file');return}
  if(!j||!Array.isArray(j.cards)){toast('No card list (cards) found in the file');return}
  if(!(await texGate(normDeck(j).cards)))return;
  const bk=!!j.st,nd=normDeck(j),exists=CAT.list.some(x=>x.slug===nd.slug);
@@ -2623,14 +2783,14 @@ function openSettings(kb){if(!ST)return;if(SET){closeSettings();return}closePop(
    sec('Deck',...CAT.list.map(d=>it(d.title,()=>switchDeck(d.slug),{on:d.slug===SLUG,val:d.slug===SLUG?'open':''})),
     it('Import .json…',pickFile,{kbd:'Ctrl ⇧ 1'}),it('Paste deck code…',()=>openPasteDeck()),it('Copy deck code',()=>copyDeckCode()),it('Export backup',exportDeck,{kbd:'Ctrl ⇧ 2'}),hasBk()?it('Restore backup before last merge',()=>restoreBk()):null,it('Manage tags',()=>openTagMgr(),{kbd:'Ctrl ⇧ 3'}),
     it('Data check',()=>checkData(),{kbd:'Ctrl ⇧ 4'}),it('Delete deck…',deleteDeck,{danger:true,kbd:'Ctrl ⇧ 5'})),
-   sec('Study',it('Filter…',openFilter,{kbd:'Alt C',val:qToks(ST.set.q).length?qCount()+' matching cards':''}),
+   libSec(sec,it),sec('Study',it('Filter…',openFilter,{kbd:'Alt C',val:qToks(ST.set.q).length?qCount()+' matching cards':''}),
     h('div',{class:'st-row'},h('span',{class:'st-l'},'Color',h('kbd',null,'Alt V')),h('span',{class:'st-cs'},...HLC.map(([k,n,c])=>h('button',{class:'st-c'+(m.mau.includes(k)?' on':''),type:'button',title:'Color filter '+n.toLowerCase(),'aria-pressed':String(m.mau.includes(k)),style:{'--c':c},onclick:()=>{const q=qModel(ST.set.q);q.mau=q.mau.includes(k)?q.mau.filter(x=>x!==k):[...q.mau,k];setQ(qBuild(q));draw()}})))),
     sw('Shuffle within group',ST.set.shuf,toggleShuf,'Alt B'),sw('Swap sides (definition on the front)',ST.set.rev,toggleRev,'Alt N'),
     sw('Remind me to take a 5-minute break after 25 minutes',u.brk!==false,()=>{u.brk=u.brk===false;saveSoon()})),
    sec('Search',it('Open search',()=>openSearch(),{kbd:'Ctrl K'})),
    sec('Display',h('div',{class:'st-row'},h('span',{class:'st-l'},'Reduce motion'),h('div',{class:'seg sm'},[['he','System'],['bat','On'],['tat','Off']].map(([k,l])=>h('button',{type:'button',class:u.vm===k?'on':null,'aria-pressed':String(u.vm===k),onclick:()=>{u.vm=k;applyVM();saveSoon();draw()}},l)))),
     sw('Micro-feedback effects',u.vimo!==false,()=>{u.vimo=u.vimo===false;saveSoon()}),
-    sw('Key tips',u.tips!==false,()=>{u.tips=u.tips===false;saveSoon()}),sw('Auto bullets',u.ab!==false,()=>{u.ab=u.ab===false;saveSoon();refreshView()})),
+    sw('Key tips',u.tips!==false,()=>{u.tips=u.tips===false;saveSoon()}),sw('Auto bullets',u.ab!==false,()=>{u.ab=u.ab===false;saveSoon();refreshView()}),sw('Formula cards: definition → formula → variables',u.fx9!==false,()=>{u.fx9=u.fx9===false;saveSoon();refreshView()}),sw('Fill a missing definition / variables (older decks)',u.fx9a!==false,()=>{u.fx9a=u.fx9a===false;saveSoon();refreshView()})),
    sec('Help',it('Shortcuts & guide',()=>openHelp(),{kbd:'?'}),it('Technical substitutions',()=>openHelp('notes'))));
   const all=$$('.st-i,.seg button,.st-c',el);if(f>=0&&all[f])all[f].focus({preventScroll:true})};
  $('#layer').append(el);draw();inertMains(true);
@@ -4845,7 +5005,7 @@ function peekOpen(src){const id=src.dataset.tid,c=C[id];if(!c)return;if(PK.src==
 function topRow(c,id){const us=c._u||[chKey(c.ch)];
  return[h('div',{class:'f-top'},us.slice(0,2).map(u=>{const t=unitTag(u);return h('button',{class:'cap capb',type:'button','data-tag':t,'data-noflip':'1',title:'Filter by '+t},t)}),
   us.length>2?h('span',{class:'cap',title:us.slice(2).map(unitTag).join(', ')},'+'+(us.length-2)):null,exChip(c),c._gone?h('span',{class:'gone'},'removed from source'):null,h('span',{class:'sp'}),lvDots(id),defBtn(c,id),starBtn(id)),tagRow(c)]}
-function dfEl(c,id,r,first){const fl=isFormulaRow(r.t);
+function dfEl6(c,id,r,first){const fl=isFormulaRow(r.t);
  const el=h('div',{class:'df'+(first?' core':''),'data-fid':r.fid},(r.u||r.l)?h('div',{class:'df-h'},uChip(r.u),r.l?h('span',{class:'df-l','data-tx':''},r.l):null):null,
   h('div',{class:'df-t'+(fl?' fl':''),'data-tx':''},fl?rich(r.t||''):richB(r.t||'')),r.nt?h('div',{class:'df-n','data-tx':''},richB(r.nt)):null);
  if(id&&C[id])linkTerms(el,id);return el}
@@ -5203,7 +5363,7 @@ function mergePlan(nd){const base=new Map(D.cards.map(c=>[c.id,c])),add=[],upd=[
  const newUnits=Object.keys(units).filter(u=>!chs.has(u)),oldTv=new Set((D.tv||[]).map(tk)),newTags=(nd.tv||[]).filter(t=>!oldTv.has(tk(t)));
  return{add,upd,same,keep,dup,units,newUnits,newTags}}
 /* gộp: chỉ thêm và cập nhật phần gốc; không xoá thẻ, không đụng tiến độ / liên kết / vị trí / cài đặt */
-function mergeApply(nd,plan,o={}){save();const raw=LS.get(K.data(SLUG))||D,ids=[];
+function mergeApply8(nd,plan,o={}){save();const raw=LS.get(K.data(SLUG))||D,ids=[];
  LS.set(K.bk(SLUG),{d:raw,st:JSON.parse(JSON.stringify(ST)),at:Date.now()});
  const asDef=new Map(o.dupAsDef?plan.dup.map(([c,ex])=>[c.id,ex]):[]),byId=new Map((raw.cards||[]).map(c=>[String(c.id),c]));
  plan.upd.forEach(c=>{byId.set(c.id,c);ids.push(c.id)});
@@ -5220,7 +5380,7 @@ function mergeApply(nd,plan,o={}){save();const raw=LS.get(K.data(SLUG))||D,ids=[
 function restoreBk(){const b=LS.get(K.bk(SLUG));if(!b||!b.d||!b.st){toast('No backup from a merge in this browser');return}
  LS.set(K.data(SLUG),b.d);LS.set(K.st(SLUG),b.st);LS.del(K.bk(SLUG));listSaveAll();loadDeck(SLUG);renderAll();toast('Restored the deck as it was before the last merge')}
 /* tóm tắt trước khi áp + kiểm tra TeX / đồ thị theo lát thời gian */
-function mergeFlow(j){if(!j||!Array.isArray(j.cards)){toast('No card list (cards) found in the code');return}if(+j.v>8)toast('This code is from a newer schema (v'+j.v+') — unknown fields are ignored');
+function mergeFlow(j){if(!j||!Array.isArray(j.cards)){toast('No card list (cards) found in the code');return}if(+j.v>9)toast('This code is from a newer schema (v'+j.v+') — unknown fields are ignored');
  const nd=normDeck(j);if(!nd.cards.length){toast('This deck has no cards');return}
  const sameSlug=nd.slug===SLUG,plan=mergePlan(nd),nUp=h('input',{type:'checkbox'}),dupCb=h('input',{type:'checkbox'}),iss=h('div',{class:'mg-iss',role:'status'},'Checking formulas and graphs…');
  const row=(k,v,sub)=>h('div',{class:'mg-r'},h('b',null,String(v)),h('span',null,k),sub?h('small',null,sub):null);
@@ -5375,7 +5535,7 @@ const IMG={db:null,ok:false,dead:false,mem:new Map(),wait:new Map(),q:[]};
 const imKey=s=>'i'+hashS(s).toString(36)+'-'+s.length.toString(36)+'-'+hashS(s.slice(s.length>>1)).toString(36);
 function idbReq(mode,fn){return new Promise((res,rej)=>{const go=()=>{if(!IMG.db){rej(Error('no IndexedDB'));return}try{const tx=IMG.db.transaction('im',mode),rq=fn(tx.objectStore('im'));tx.oncomplete=()=>res(rq&&rq.result);tx.onerror=tx.onabort=()=>rej(tx.error)}catch(e){rej(e)}};
  if(IMG.db||IMG.dead)go();else IMG.q.push(go)})}
-function imPut(s){const k=imKey(s);IMG.mem.set(k,s);idbReq('readwrite',st=>st.put(s,k)).catch(()=>{});return k}
+function imPut8(s){const k=imKey(s);IMG.mem.set(k,s);idbReq('readwrite',st=>st.put(s,k)).catch(()=>{});return k}
 function imGet(k){if(IMG.mem.has(k))return Promise.resolve(IMG.mem.get(k));if(IMG.wait.has(k))return IMG.wait.get(k);
  const p=idbReq('readonly',st=>st.get(k)).then(v=>{IMG.wait.delete(k);if(v)IMG.mem.set(k,v);return v||null},()=>{IMG.wait.delete(k);return null});IMG.wait.set(k,p);return p}
 /* data URI lớn → idb:khoá (chỉ khi IndexedDB dùng được; không thì giữ nguyên trong dữ liệu) */
@@ -6137,11 +6297,11 @@ const XLB={vi:{th:'Lý thuyết / công thức gốc',pb:'Giải thích đề b�
 let XI=null;
 function xiLoad(){if(XI)return XI;const v=LS.get(XK.idx);XI=v&&Array.isArray(v.o)&&v.m&&typeof v.m==='object'?v:{o:[],m:{}};XI.o=XI.o.filter((id,i,a)=>XI.m[id]&&a.indexOf(id)===i);return XI}
 function xiSave(){LS.set(XK.idx,XI)}
-function xbPut(id,P){const s=JSON.stringify(P);if(IMG.dead)return Promise.resolve(LS.set(XK.body(id),P));
+function xbPut8(id,P){const s=JSON.stringify(P);if(IMG.dead)return Promise.resolve(LS.set(XK.body(id),P));
  return idbReq('readwrite',st=>st.put(s,'exam:'+id)).then(()=>{LS.del(XK.body(id));return true},()=>LS.set(XK.body(id),P))}
 function xbGet(id){const ls=LS.get(XK.body(id));if(ls)return Promise.resolve(ls);if(IMG.dead)return Promise.resolve(null);
  return idbReq('readonly',st=>st.get('exam:'+id)).then(s=>{try{return s?JSON.parse(s):null}catch(e){return null}},()=>null)}
-function xbDel(id){LS.del(XK.body(id));LS.del(XK.st(id));if(!IMG.dead)idbReq('readwrite',st=>st.delete('exam:'+id)).catch(()=>{})}
+function xbDel8(id){LS.del(XK.body(id));LS.del(XK.st(id));if(!IMG.dead)idbReq('readwrite',st=>st.delete('exam:'+id)).catch(()=>{})}
 const bkOn=()=>!!(ST&&ST.set.mc&&ST.set.mc.src==='bank');
 const BX={view:'list',id:null,P:null,QM:null,SM:null,S:null,t0:0,qid:null,tick:0,sel:0,busy:false,drag:false};
 /* ---- chuẩn hoá một đề (prompt C · fmt "fc-exam" v1) ---- */
@@ -6272,9 +6432,9 @@ function bxLoadS(){const s=LS.get(XK.st(BX.id)),base=bxBase(),all=new Set(base);
  S.ord=bxRegroup([...(Array.isArray(S.ord)?S.ord.filter(id=>all.has(id)):[]),...base.filter(id=>!(S.ord||[]).includes(id))]);S.cur=clamp(S.cur|0,0,S.ord.length-1);
  if(!S.ans||typeof S.ans!=='object')S.ans={};['learn','exam'].forEach(k=>{if(!S.ans[k]||typeof S.ans[k]!=='object')S.ans[k]={}});if(!S.exam||typeof S.exam!=='object')S.exam={start:0,limit:0,sub:0,remain:0,ids:null};
  if(!['learn','exam'].includes(S.mode))S.mode='learn';BX.S=S}
-const bxSaveNow=()=>{if(!BX.S||!BX.id)return;LS.set(XK.st(BX.id),BX.S);const I=xiLoad(),m=I.m[BX.id];if(m){const A=BX.S.ans.learn,E_=BX.S.exam.sub?BX.S.ans.exam:null;let ans=0,ck=0,ok=0;
+const bxSaveNow8=()=>{if(!BX.S||!BX.id)return;LS.set(XK.st(BX.id),BX.S);const I=xiLoad(),m=I.m[BX.id];if(m){const A=BX.S.ans.learn,E_=BX.S.exam.sub?BX.S.ans.exam:null;let ans=0,ck=0,ok=0;
   BX.S.ord.forEach(id=>{const a=A[id];if(a&&a.v)ans++;if(a&&a.ck){ck++;if(a.v===BX.QM.get(id).a)ok++}});if(E_){BX.S.ord.forEach(id=>{const a=E_[id];if(a&&a.v&&!(A[id]&&A[id].v))ans++})}
-  m.sum={ans,ck,ok,at:Date.now()};if(E_){const n=BX.S.ord.length,eo=BX.S.ord.filter(id=>(E_[id]||{}).v===BX.QM.get(id).a).length;m.sum.ex=[eo,n]}xiSave()}},bxSave=deb(bxSaveNow,250);
+  m.sum={ans,ck,ok,at:Date.now()};if(E_){const n=BX.S.ord.length,eo=BX.S.ord.filter(id=>(E_[id]||{}).v===BX.QM.get(id).a).length;m.sum.ex=[eo,n]}xiSave()}},bxSave=deb(()=>bxSaveNow(),250);
 function bxOpen(id){if(BX.busy)return;const I=xiLoad();if(!I.m[id])return;BX.busy=true;bkNoteClose();
  xbGet(id).then(P=>{BX.busy=false;if(!P){toast('Exam data not found in this browser — import it again');return}
   const errs=[],N=normExam(P,errs);if(!N){toast("Couldn't read this exam");return}
@@ -6290,14 +6450,14 @@ const bxCurId=()=>BX.S.ord[BX.S.cur];
 function bxFlush(){if(!BX.S||!BX.qid||!BX.t0)return;if(!(bxM()==='exam'&&BX.S.exam.sub)){const dt=Date.now()-BX.t0;if(dt>0&&dt<36e5)bxA(BX.qid).ms+=dt}BX.t0=Date.now()}
 function bxFrames(){const fr=[];BX.secs.forEach(s=>{const it=[];BX.S.ord.forEach((id,i)=>{if(bxSecOf(BX.QM.get(id))===s.id)it.push(i)});if(it.length)fr.push({s,it})});return fr}
 function bxPos(i){for(const f of bxFrames()){const k=f.it.indexOf(i);if(k>=0)return{s:f.s,k,n:f.it.length}}return{s:{id:'_A',t:''},k:0,n:1}}
-function bxCell(i,k){const id=BX.S.ord[i],q=BX.QM.get(id),a=bxPeek(id),lock=bxLocked(id),L=bxL();let st='';
+function bxCell8(i,k){const id=BX.S.ord[i],q=BX.QM.get(id),a=bxPeek(id),lock=bxLocked(id),L=bxL();let st='';
  if(lock){st=!a.v?(a.sk?'sk':'blank'):a.v===q.a?'ok':'bad'}else if(a.v)st=bxM()==='exam'?'done':'';else if(a.sk)st='sk';
  if(bxM()==='learn'&&a.v&&!lock)st='done';
  const lab=[L.q+' '+(k+1),q.star?L.star:'',{ok:'correct',bad:'wrong',blank:'no answer',done:'answered',sk:'skipped'}[st]||'',a.fl?'flagged':'',i===BX.S.cur?'current':''].filter(Boolean).join(', ');
  return h('button',{class:'nc'+(st?' '+st:'')+(a.fl?' fl':'')+(i===BX.S.cur?' cur':'')+(q.star?' star8':''),type:'button',dataset:{i:String(i)},'aria-label':lab,title:plain(q.stem).slice(0,90)},String(k+1),
   q.star?h('b',{class:'st8','aria-hidden':'true'},'★'):null,st==='ok'?h('i',null,'✓'):st==='bad'?h('i',null,'✕'):st==='sk'?h('i',null,'↷'):st==='done'?h('i',null,'●'):null)}
 const bxNavOn=()=>innerWidth>=720?BX.S.nav!==false:!!BX.navm;
-function bxNav(){const shown=bxNavOn(),frames=bxFrames().map(f=>{const done=f.it.filter(i=>{const id=BX.S.ord[i],a=bxPeek(id);return bxLocked(id)?!!a.v:!!a.v}).length;
+function bxNav8(){const shown=bxNavOn(),frames=bxFrames().map(f=>{const done=f.it.filter(i=>{const id=BX.S.ord[i],a=bxPeek(id);return bxLocked(id)?!!a.v:!!a.v}).length;
   return h('div',{class:'nf'+(f.it.includes(BX.S.cur)?' cur':'')+(f.s.gen?' gen8':''),role:'group','aria-label':f.s.t},h('div',{class:'nf-h'},h('span',{class:'nf-t'},f.s.t+(f.s.sub?' · '+f.s.sub:'')),h('span',{class:'nf-n'},done+'/'+f.it.length)),
    h('div',{class:'nf-g'},f.it.map((i,k)=>bxCell(i,k))))});
  document.body.classList.toggle('mc-nav',shown&&innerWidth>=720);
@@ -6339,7 +6499,7 @@ function bxFb(q,a){const L=bxL(),ok=a.v===q.a,blank=!a.v,fid='bx:'+q.id,open=TS.
   q.no||BX.P.source?h('div',{class:'src'},L.src+': '+[q.no,BX.P.source].filter(Boolean).join(' · ')):null));
  det.addEventListener('toggle',()=>{TS.exo[fid]=det.open?1:0});
  return h('div',{class:'fb bxfb',dataset:{id:fid}},verdict,det)}
-function bxRender(){const root=$('#mc');if(!root||!BX.P||!BX.S){bkRender();return}root.textContent='';document.body.classList.remove('mc-exopen','mc-dock');
+function bxRender8(){const root=$('#mc');if(!root||!BX.P||!BX.S){bkRender();return}root.textContent='';document.body.classList.remove('mc-exopen','mc-dock');
  const S=BX.S,P=BX.P,L=bxL();S.cur=clamp(S.cur,0,S.ord.length-1);const id=bxCurId(),q=BX.QM.get(id),a=bxPeek(id),lock=bxLocked(id),pos=bxPos(S.cur),exam=bxM()==='exam',sub=!!S.exam.sub;
  if(BX.qid!==id){bxFlush();BX.qid=id}
  const seg=h('div',{class:'seg sm bx-mode',role:'group','aria-label':'Session type'},[['learn','Learn'],['exam','Exam']].map(([k,l])=>h('button',{type:'button',class:bxM()===k?'on':null,'aria-pressed':String(bxM()===k),onclick:()=>bxSetMode(k)},l)));
@@ -6465,7 +6625,7 @@ function mcLeave(){if(bkOn()){bxStop();bxSaveNow();document.body.classList.remov
 function mcKey(e){if(bkOn()){bxKey(e);return}mcKey4(e)}
 function mcCtrlKey(e){if(bkOn()){bxCtrlKey(e);return}mcCtrlKey4(e)}
 function renderQbar(){if(ST&&ST.set.mode==='mc'&&bkOn()){const el=$('#qbar');if(el){el.hidden=true;el.textContent=''}return}renderQbar3()}
-function renderSetup(){renderSetup5();const card=$('#mc .mc-card.ms .ms-top');if(card&&!card.querySelector('.bk-src'))card.append(srcSeg())}
+function renderSetup8(){renderSetup5();const card=$('#mc .mc-card.ms .ms-top');if(card&&!card.querySelector('.bk-src'))card.append(srcSeg())}
 function tabLabel(x){const r=tabLabel7(x);if(x.mode==='mc'&&bkOn())r.t='Test · '+(BX.view==='run'&&BX.P?BX.P.title:'Exam bank');return r}
 /* nút tam giác của hộp điều hướng: bấm hoặc vuốt sang trái để mở */
 document.addEventListener('pointerdown',e=>{const b=e.target.closest&&e.target.closest('.nav-show');if(!b||e.pointerType==='mouse')return;const x0=e.clientX,pid=e.pointerId;
@@ -6473,7 +6633,7 @@ document.addEventListener('pointerdown',e=>{const b=e.target.closest&&e.target.c
  addEventListener('pointermove',mv,true);addEventListener('pointerup',fin,true);addEventListener('pointercancel',fin,true)},true);
 
 /* ================= v8 · TRỢ GIÚP ================= */
-function openHelp(focus){openHelp7(focus);const box=$('.dlg .help');if(!box)return;const kr=(k,t)=>h('div',{class:'kr'},h('span',null,k.split(' ').filter(Boolean).map(x=>h('kbd',null,x.replace(/_/g,' ')))),h('span',null,t));
+function openHelp8(focus){openHelp7(focus);const box=$('.dlg .help');if(!box)return;const kr=(k,t)=>h('div',{class:'kr'},h('span',null,k.split(' ').filter(Boolean).map(x=>h('kbd',null,x.replace(/_/g,' ')))),h('span',null,t));
  box.prepend(h('div',{class:'hv7 hv8'},h('h3',null,'New in A8'),
   kr('Right-click Linking…','Matrix: link cards without drawing a line — search, tick the round box (K opens it for the selected tile)'),
   kr('Hover','Matrix: the tile under the mouse is selected (Enter edits it); 1 s still = preview · click = preview now'),
@@ -6485,8 +6645,495 @@ function openHelp(focus){openHelp7(focus);const box=$('.dlg .help');if(!box)retu
   h('p',null,'“Also called” names (Edit window) are found by search and peek like the term itself when another definition mentions them.'),
   h('p',null,'Linked cards that sit on more than one row: the selected card scrolls to the middle of the screen. Five correct answers in a row light a flame on the progress bar.')))}
 
+
+/* =====================================================================================================================
+   v9 · ENGINE A9 — lớp mới đè lên v8 (khai báo function sau thắng). Đi cặp: A9 ↔ B6 ↔ C2
+   ===================================================================================================================== */
+/* HỢP ĐỒNG DỮ LIỆU CHUNG (chép nguyên văn sang prompt B6 và C2)
+<luu_tru>
+LƯU TRỮ VÀ TRAO ĐỔI DỮ LIỆU — khối này giống hệt nhau trong engine A9, prompt B6 và prompt C2 (A9 ↔ B6 ↔ C2)
+1 File dữ liệu của engine — MỘT file .json người dùng chọn một lần (mặc định du-lieu.json). Engine ghi tự động 2 giây sau mỗi thay đổi và khi rời tab; giữ 7 ảnh chụp sao lưu trong trình duyệt:
+{"fmt":"fc-lib","v":1,"app":"A9","rev":số lần ghi,"at":"thời điểm ghi (ISO)",
+ "cat":{"cur":"slug bộ đang mở","list":[{"slug":"…","title":"…"}]},
+ "decks":{"slug":{"d":{bộ thẻ v8},"st":{tiến độ học — chỉ engine ghi}}},
+ "bank":{"id đề":{"e":{đề fc-exam v1},"st":{tiến độ làm đề — chỉ engine ghi}}},
+ "bx":{"o":["id đề",…],"m":{"id đề":{"t":"tên hiển thị","course","n","ns","ng","lang","star","done","note","at","sum"}}},
+ "img":{"khoá ảnh":"data:image/…"},"ui":{}}
+2 Gói trao đổi — prompt B6 / C2 trả về; engine nhận qua Paste deck code, Import .json hoặc Import exam…:
+{"fmt":"fc-pack","v":1,"kind":"deck"|"pack"|"bank","slug":"…","by":"B6"|"C2","at":"thời điểm tạo (ISO)","base_rev":số,"data":{…}}
+· kind "deck" = cả bộ thẻ (sinh mới, cap_nhat, chi_bo_sung) · "pack" = gói bổ sung chương (gop_vao; data có pk:1) · "bank" = một đề (data là fc-exam v1).
+· slug = data.slug (deck, pack) hoặc data.id (bank). base_rev = rev của file dữ liệu đính kèm (thu_vien); không đính kèm thì bỏ trường này. base_rev cũ hơn file hiện tại → engine chỉ cảnh báo, vẫn gộp (gộp không xoá gì; engine chụp ảnh sao lưu trước khi gộp).
+3 Cách ghi (b_c_ghi_file):
+· goi (mặc định) → chỉ trả gói fc-pack; engine gộp rồi tự ghi vào file dữ liệu.
+· toan_bo (bắt buộc đính kèm file dữ liệu) → trả lại CẢ file dữ liệu, giữ đúng tên file: B6 chỉ thay (hoặc thêm) decks[slug].d, bộ mới thì thêm {slug, title} vào cat.list; C2 chỉ thay (hoặc thêm) bank[id].e. rev + 1; at mới; mọi phần khác (st, bx, img, ui, các bộ và đề khác) giữ nguyên từng ký tự. Engine tự dựng mục của đề trong bx khi mở file, và nạp file vì file khác lần ghi cuối của trình duyệt.
+· Prompt KHÔNG đọc, KHÔNG sửa, KHÔNG chép st (tiến độ học là dữ liệu riêng của engine).
+4 Engine A9 nhận: gói fc-pack · JSON trần cũ của B3–B5 ({"v":8,"cards":[…]}) và C1 ({"fmt":"fc-exam",…}) · cả file fc-lib (= khôi phục toàn bộ, engine hỏi trước).
+</luu_tru>
+*/
+const APPV='A9';
+
+/* ================= v9 · LƯU TRỮ BỀN VỮNG: MỘT file .json (fmt "fc-lib") do người dùng chọn ================= */
+/* 3 lớp: file .json = bản gốc bền vững · localStorage = lớp lưu nhanh (như A8) · IndexedDB = handle file + 7 ảnh chụp */
+const LIBF='du-lieu.json',LIBDLY=2000,LIBSNAP=7,LIBMK='fcx-lib';
+const LIB={api:typeof window.showSaveFilePicker==='function'&&typeof window.showOpenFilePicker==='function',
+ db:null,h:null,name:'',perm:'',state:'boot',err:'',rev:0,at:'',okAt:0,lastMod:0,size:0,dirty:false,chg:false,tm:0,writing:false,again:false,
+ mute:0,ro:false,block:false,booted:false,pend:null,pendLib:null,extOpen:false,lockReq:false,bc:null,
+ cache:{ex:new Map(),im:new Map(),full:false},memMeta:null};
+/* ---- meta cục bộ (ngoài tiền tố fc2- để không lẫn vào file): rev/at của lần ghi cuối, dirty = còn thay đổi chưa vào file ---- */
+function libMeta(){try{const v=JSON.parse(localStorage.getItem(LIBMK)||'null');if(v&&typeof v==='object')return v}catch(e){}return LIB.memMeta||{}}
+function libMetaSet(p){const m={...libMeta(),...p};LIB.memMeta=m;try{localStorage.setItem(LIBMK,JSON.stringify(m))}catch(e){}return m}
+/* ---- IndexedDB riêng: kv (handle file) · snap (ảnh chụp) ---- */
+function libDb(){if(LIB.db)return Promise.resolve(LIB.db);return new Promise((res,rej)=>{let r;try{r=indexedDB.open('fc2-lib',1)}catch(e){rej(e);return}
+ r.onupgradeneeded=()=>{const d=r.result;if(!d.objectStoreNames.contains('kv'))d.createObjectStore('kv');if(!d.objectStoreNames.contains('snap'))d.createObjectStore('snap',{keyPath:'id',autoIncrement:true})};
+ r.onsuccess=()=>{LIB.db=r.result;res(LIB.db)};r.onerror=()=>rej(r.error||Error('IndexedDB error'));r.onblocked=()=>rej(Error('IndexedDB blocked'))})}
+function libTx(store,mode,fn){return libDb().then(db=>new Promise((res,rej)=>{let out;try{const tx=db.transaction(store,mode),rq=fn(tx.objectStore(store));if(rq)rq.onsuccess=()=>{out=rq.result};
+ tx.oncomplete=()=>res(out);tx.onerror=tx.onabort=()=>rej(tx.error)}catch(e){rej(e)}}))}
+const libKv={get:k=>libTx('kv','readonly',s=>s.get(k)),set:(k,v)=>libTx('kv','readwrite',s=>s.put(v,k)),del:k=>libTx('kv','readwrite',s=>s.delete(k))};
+
+/* ---- đọc mọi khoá fc2-* (MEM trước, rồi localStorage) ---- */
+function lsKeys(){const s=new Set(Object.keys(MEM).filter(k=>k.startsWith('fc2-')));try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith('fc2-'))s.add(k)}}catch(e){}return[...s]}
+function lsRaw(k){let v=MEM[k];if(v==null){try{v=localStorage.getItem(k)}catch(e){v=null}}return v}
+const LPC=new Map();
+function lsObj(k){const v=lsRaw(k);if(v==null)return null;const c=LPC.get(k);if(c&&c[0]===v)return c[1];let o=null;try{o=JSON.parse(v)}catch(e){}LPC.set(k,[v,o]);return o}
+/* ---- mọi lần ghi localStorage đi qua LS → đánh dấu "chưa vào file" ---- */
+const LS8={set:LS.set,del:LS.del};
+LS.set=(k,o)=>{const fc=String(k).startsWith('fc2-'),b4=fc&&!LIB.mute?lsRaw(k):null,r=LS8.set(k,o);if(fc&&!LIB.mute&&lsRaw(k)!==b4)libDirty();return r}; /* chỉ đánh dấu khi giá trị thật sự đổi */
+LS.del=k=>{const fc=String(k).startsWith('fc2-'),had=fc&&!LIB.mute&&lsRaw(k)!=null;LS8.del(k);if(had)libDirty()};
+/* thân đề và ảnh nằm trong IndexedDB fc2-img → bộ nhớ đệm để dựng file không phải đọc lại */
+function xbPut(id,P){LIB.cache.ex.set(id,P);const r=xbPut8(id,P);libDirty();return r}
+function xbDel(id){LIB.cache.ex.delete(id);xbDel8(id);libDirty()}
+function imPut(s){const k=imPut8(s);LIB.cache.im.set(k,s);libDirty();return k}
+function libCacheFill(){if(LIB.cache.full||IMG.dead)return Promise.resolve();return new Promise(res=>{let done=false;const fin=()=>{if(!done){done=true;res()}};
+ const go=()=>{if(!IMG.db){fin();return}try{const tx=IMG.db.transaction('im','readonly'),rq=tx.objectStore('im').openCursor();
+  rq.onsuccess=()=>{const c=rq.result;if(!c)return;const k=String(c.key),v=c.value;
+   if(k.startsWith('exam:')){const id=k.slice(5);if(!LIB.cache.ex.has(id)){try{LIB.cache.ex.set(id,typeof v==='string'?JSON.parse(v):v)}catch(e){}}}else if(!LIB.cache.im.has(k))LIB.cache.im.set(k,v);c.continue()};
+  tx.oncomplete=()=>{LIB.cache.full=true;fin()};tx.onerror=tx.onabort=fin}catch(e){fin()}};
+ if(IMG.db||IMG.dead)go();else IMG.q.push(go);setTimeout(fin,4000)})}
+
+/* ---- dựng đối tượng fc-lib từ trình duyệt (phần đọc localStorage chạy đồng bộ, trước mọi await) ---- */
+async function libBuild(){const ks=lsKeys(),cat=lsObj(K.cat)||{cur:null,list:[]},slugs=new Set((Array.isArray(cat.list)?cat.list:[]).map(x=>x&&x.slug).filter(Boolean));
+ const decks={},bank={},out={fmt:'fc-lib',v:1,app:APPV,rev:LIB.rev|0,at:LIB.at||'',cat,decks,bank,bx:null,img:{},ui:{}},refs=new Set(),extra={};
+ const dk=s=>decks[s]||(decks[s]={}),bk=id=>bank[id]||(bank[id]={});
+ const scan=k=>{const v=lsRaw(k);if(v&&v.includes('idb:'))v.replace(/idb:([\w-]+)/g,(m,x)=>{refs.add(x);return m})};
+ for(const k of ks){if(k===K.cat)continue;if(k.startsWith('fc2-bk-'))continue; /* sao lưu trước khi gộp: ở lại trình duyệt */
+  const o=lsObj(k);if(o==null)continue;
+  if(k===XK.idx){out.bx=o;continue}const rest=k.slice(4);
+  if(slugs.has(rest)){dk(rest).st=o;scan(k);continue}
+  if(k.startsWith('fc2-data-')){dk(k.slice(9)).d=o;scan(k);continue}
+  if(k.startsWith('fc2-exst-')){bk(k.slice(9)).st=o;continue}
+  if(k.startsWith('fc2-exam-')){bk(k.slice(9)).e=o;continue}
+  extra[k]=lsRaw(k)}
+ if(Object.keys(extra).length)out.ls=extra;
+ await libCacheFill();
+ const ids=new Set([...Object.keys(out.bx&&out.bx.m||{}),...Object.keys(bank)]);
+ for(const id of ids){const e=(bank[id]&&bank[id].e)||LIB.cache.ex.get(id);if(e)bk(id).e=e}
+ for(const k of refs){const v=LIB.cache.im.get(k)||IMG.mem.get(k);if(v)out.img[k]=v}
+ return out}
+/* ---- đưa một fc-lib vào trình duyệt (thay toàn bộ khoá fc2-*, trừ fc2-bk-*) ---- */
+async function libLoad(lib){LIB.mute++;LIB.lastBody='';try{clearTimeout(saveT);LPC.clear();
+ for(const k of lsKeys()){if(k.startsWith('fc2-bk-'))continue;delete MEM[k];try{localStorage.removeItem(k)}catch(e){}}
+ const cat=lib.cat&&Array.isArray(lib.cat.list)?lib.cat:{cur:null,list:[]};
+ /* bộ do prompt B6 thêm thẳng vào file (b_c_ghi_file: toan_bo) mà chưa có trong danh mục → thêm vào */
+ for(const s in lib.decks||{}){const x=lib.decks[s]||{};if(x.d&&Array.isArray(x.d.cards)&&!cat.list.some(d=>d&&d.slug===s))cat.list.push({slug:s,title:String(x.d.title||s)})}
+ LS.set(K.cat,cat);
+ for(const s in lib.decks||{}){const x=lib.decks[s]||{};if(x.d)LS.set(K.data(s),x.d);if(x.st)LS.set(K.st(s),x.st)}
+ /* đề do prompt C2 ghi thẳng vào file (fc-exam chưa chuẩn hoá: không có at) → chuẩn hoá + dựng mục trong danh sách đề */
+ const bx=lib.bx&&Array.isArray(lib.bx.o)&&lib.bx.m&&typeof lib.bx.m==='object'?lib.bx:{o:[],m:{}};
+ for(const id in lib.bank||{}){const x=lib.bank[id]||{};if(x.e&&typeof x.e.at!=='number'){const er=[],P=normExam(x.e,er);if(P){P.id=id;x.e=P;const o=bx.m[id]||{};
+   bx.m[id]={t:o.t||P.title,course:P.course,n:P.q.length,ns:P.q.filter(q=>q.star).length,ng:P.q.filter(q=>q.gen).length,lang:P.lang,star:!!o.star,done:!!o.done,note:o.note||'',at:Date.now(),sum:o.sum||null};if(!bx.o.includes(id))bx.o.unshift(id)}else x.e=null}}
+ if(lib.bx||bx.o.length)LS.set(XK.idx,bx);
+ for(const id in lib.bank||{}){const x=lib.bank[id]||{};if(x.st)LS.set(XK.st(id),x.st);if(x.e){LIB.cache.ex.set(id,x.e);try{await xbPut8(id,x.e)}catch(e){LS.set(XK.body(id),x.e)}}}
+ const im=lib.img||{};for(const k in im){if(typeof im[k]!=='string')continue;IMG.mem.set(k,im[k]);LIB.cache.im.set(k,im[k]);if(!IMG.dead)await idbReq('readwrite',st=>st.put(im[k],k)).catch(()=>{})}
+ for(const k in lib.ls||{}){if(!String(k).startsWith('fc2-'))continue;const v=String(lib.ls[k]);MEM[k]=v;try{localStorage.setItem(k,v)}catch(e){}}
+ XI=null}finally{LIB.mute--}}
+
+/* ---- ghi file: gộp các thay đổi trong 2 giây, ghi đè cả file (createWritable → write → close) ---- */
+function libLive(){return!!(LIB.h&&LIB.perm==='granted'&&!LIB.block&&!LIB.ro)}
+function libDirty(){if(LIB.mute)return;if(LIB.writing)LIB.chg=true;if(!LIB.dirty){LIB.dirty=true;libMetaSet({dirty:true})}
+ if(libLive()&&!LIB.tm)LIB.tm=setTimeout(()=>{LIB.tm=0;libWrite('auto')},LIBDLY);libPill()}
+function libSoonNow(){if(!libLive())return;clearTimeout(LIB.tm);LIB.tm=setTimeout(()=>{LIB.tm=0;libWrite('now')},60)}
+async function libWrite(why){if(!libLive())return false;if(LIB.writing){LIB.again=true;return false}
+ LIB.writing=true;clearTimeout(LIB.tm);LIB.tm=0;LIB.state='saving';libPill();let ok=false;
+ try{const f=await LIB.h.getFile();
+  if(LIB.lastMod&&f.lastModified>LIB.lastMod+1){LIB.writing=false;libExternal(f);return false}
+  if(typeof ST!=='undefined'&&ST&&SLUG){clearTimeout(saveT);LIB.mute++;try{save()}finally{LIB.mute--}}
+  LIB.chg=false;const lib=await libBuild();lib.rev=0;lib.at='';const body=JSON.stringify(lib);
+  if(body===LIB.lastBody&&!/^(new|overwrite|manual)$/.test(why)){LIB.dirty=LIB.chg;libMetaSet({dirty:LIB.dirty});LIB.state='ok';ok=true} /* không có gì mới → không ghi, không tăng rev */
+  else{lib.rev=(LIB.rev|0)+1;lib.at=new Date().toISOString();const txt=JSON.stringify(lib);
+  const w=await LIB.h.createWritable();try{await w.write(txt);await w.close()}catch(e){try{await w.abort()}catch(_){}throw e}
+  const f2=await LIB.h.getFile();LIB.lastMod=f2.lastModified;LIB.rev=lib.rev;LIB.at=lib.at;LIB.size=txt.length;LIB.err='';LIB.okAt=Date.now();LIB.lastBody=body;
+  LIB.dirty=LIB.chg;libMetaSet({rev:LIB.rev,at:LIB.at,dirty:LIB.dirty,name:LIB.name});LIB.state='ok';ok=true;
+  const d=today();if(libMeta().day!==d){libMetaSet({day:d});libSnap('daily',txt)}
+  try{LIB.bc&&LIB.bc.postMessage({t:'saved',rev:LIB.rev,at:LIB.at})}catch(e){}}
+ }catch(e){libFail(e)}
+ finally{LIB.writing=false;libPill();if(LIB.again||(ok&&LIB.dirty)){LIB.again=false;if(libLive()&&!LIB.tm)LIB.tm=setTimeout(()=>{LIB.tm=0;libWrite('again')},LIBDLY)}}
+ return ok}
+function libFail(e){const n=e&&e.name||'';
+ if(n==='NotAllowedError'||n==='SecurityError'){LIB.perm='prompt';LIB.state='perm'}
+ else if(n==='NotFoundError'){LIB.state='err';LIB.err='file not found — moved, renamed or deleted. Choose it again (your data is safe in this browser)'}
+ else if(n==='NoModificationAllowedError'||n==='InvalidStateError'){LIB.state='err';LIB.err='the file is locked by another program'}
+ else if(n==='QuotaExceededError'){LIB.state='err';LIB.err='the disk is full'}
+ else{LIB.state='err';LIB.err=String(e&&e.message||e).slice(0,90)}libPill()}
+/* file bị thay từ ngoài (đồng bộ OneDrive / Drive từ máy khác, file do prompt B / C trả về) → không ghi đè, hỏi */
+function libExternal(f){LIB.block='ext';LIB.state='ext';libPill();if(LIB.extOpen)return;LIB.extOpen=true;
+ dialog({title:'The save file changed outside this tab',body:h('div',{class:'dlg-b'},h('p',null,'“'+LIB.name+'” was modified at '+hm(f.lastModified)+' — maybe synced from another device or replaced by a file from prompt B / C.'),h('p',null,'Load it (this tab’s state is kept as a snapshot), or overwrite it with what this tab has?')),
+  buttons:[{label:'Overwrite file',danger:true,fn:()=>{LIB.lastMod=f.lastModified;LIB.block=false;LIB.state='ok';libWrite('overwrite')}},{label:'Load from file',primary:true,fn:()=>{LIB.block=false;libSyncFromFile('ext',{force:true})}}],
+  onClose:()=>{LIB.extOpen=false}})}
+const hm=t=>{const d=new Date(t);return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')};
+const whenS=t=>{const d=new Date(typeof t==='string'?Date.parse(t):t);if(isNaN(d))return'—';const td=today(),ds=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');return(ds===td?'today':ds)+' '+hm(d)};
+const kb=n=>n>=1048576?(n/1048576).toFixed(1)+' MB':Math.max(1,Math.round(n/1024))+' KB';
+
+/* ---- ảnh chụp sao lưu (IndexedDB, giữ 7 bản mới nhất) ---- */
+async function libSnap(why,txt){try{if(!txt){const lib=await libBuild();txt=JSON.stringify(lib)}
+ await libTx('snap','readwrite',s=>s.add({at:Date.now(),why,rev:LIB.rev|0,n:txt.length,txt}));
+ const all=await libSnaps();if(all.length>LIBSNAP){const old=all.slice(LIBSNAP);await libTx('snap','readwrite',s=>{old.forEach(x=>s.delete(x.id));return null})}return true}catch(e){return false}}
+function libSnaps(){return libTx('snap','readonly',s=>s.getAll()).then(a=>(a||[]).sort((x,y)=>y.at-x.at),()=>[])}
+
+/* ---- đồng bộ với file: so rev / at → dùng bản mới hơn; hai bên cùng đổi → hỏi ---- */
+async function libSyncFromFile(phase,o={}){if(!LIB.h)return;let f,txt;
+ try{f=await LIB.h.getFile();txt=await f.text()}catch(e){libFail(e);return}
+ LIB.lastMod=f.lastModified;LIB.size=txt.length;const m=libMeta(),local=lsKeys().some(k=>k.startsWith('fc2-data-'));
+ if(!txt.trim()){LIB.block=false;LIB.rev=Math.max(LIB.rev|0,m.rev|0);LIB.state='ok';LIB.dirty=true;libMetaSet({dirty:true});libSoonNow();libPill();return}
+ let lib=null;try{lib=JSON.parse(txt.replace(/^\uFEFF/,''))}catch(e){}
+ if(!lib||typeof lib!=='object'||lib.fmt!=='fc-lib'){LIB.block='bad';LIB.state='err';LIB.err=lib?'this file is not a flashcard save file (fmt "fc-lib") — it was NOT overwritten':'the file is not valid JSON (damaged?) — it was NOT overwritten';libPill();if(LIB.booted)libBadFile();else LIB.pend='bad';return}
+ /* file khác lần ghi cuối của trình duyệt này (máy khác đồng bộ về, hoặc prompt B6 / C2 trả lại cả file) = file mới hơn */
+ LIB.block=false;const fr=+lib.rev||0,lr=+m.rev||0,fAt=String(lib.at||''),lAt=String(m.at||''),same=fr===lr&&fAt===lAt,fileNewer=!same;
+ if(o.force||!local||(fileNewer&&!m.dirty)){if(local&&!same)await libSnap(phase==='ext'?'this tab before loading the changed file':'browser data before loading the file');
+  await libLoad(lib);LIB.rev=fr;LIB.at=fAt;LIB.dirty=false;libMetaSet({rev:fr,at:fAt,dirty:false,name:LIB.name});LIB.state='ok';LIB.okAt=f.lastModified;if(LIB.booted)libReloadApp(o.quiet);libPill();return}
+ if(fileNewer&&m.dirty){LIB.block='conflict';LIB.state='conflict';LIB.pendLib=lib;libPill();if(LIB.booted)libConflict();else LIB.pend='conflict';return}
+ LIB.rev=Math.max(fr,lr);LIB.at=fileNewer?fAt:(lAt||fAt);LIB.state='ok';LIB.okAt=LIB.okAt||f.lastModified;if(m.dirty||lr>fr){LIB.dirty=true;libSoonNow()}libPill()}
+function libConflict(){const lib=LIB.pendLib;if(!lib)return;
+ dialog({title:'Two different versions',body:h('div',{class:'dlg-b'},h('p',null,'The save file “'+LIB.name+'” was changed elsewhere (revision '+(lib.rev||0)+', saved '+whenS(lib.at)+'), and this browser also has changes that never reached the file.'),
+   h('p',null,'Choose the version to keep. The other one is kept as a snapshot (Settings → Storage).')),
+  buttons:[{label:'Keep browser version',fn:async()=>{await libSnap('file version (not kept)',JSON.stringify(lib));LIB.pendLib=null;LIB.block=false;LIB.rev=Math.max(LIB.rev|0,+lib.rev||0);LIB.state='ok';LIB.dirty=true;libMetaSet({dirty:true});libSoonNow();libPill()}},
+   {label:'Load file version',primary:true,fn:async()=>{LIB.pendLib=null;LIB.block=false;await libSyncFromFile('conflict',{force:true})}}]})}
+function libBadFile(){toast('Save file problem: '+LIB.err,{act:'Storage…',fn:libPanel,ms:9000})}
+/* nạp lại giao diện sau khi dữ liệu trình duyệt được thay bằng file (không tải lại trang) */
+function libReloadApp(quiet){LIB.mute++;try{try{closeAll()}catch(e){}try{if(BX.view==='run')bxStop()}catch(e){}BX.view='list';BX.P=null;BX.S=null;BX.id=null;XI=null;
+ const c=LS.get(K.cat);CAT=c&&Array.isArray(c.list)?c:{cur:null,list:[]};let ok=false;
+ if(CAT.list.length){ok=loadDeck(CAT.cur&&CAT.list.some(d=>d.slug===CAT.cur)?CAT.cur:CAT.list[0].slug);if(!ok)for(const d of CAT.list)if(loadDeck(d.slug)){ok=true;break}}
+ if(!ok){const s=installSample();ok=!!s&&loadDeck(s)}if(!ok)return;
+ V4.th=V4.tg=120*mIdx(ST.set.mode);try{buildDial()}catch(e){}renderAll()}finally{LIB.mute--}if(!quiet)toast('Loaded the data saved in '+LIB.name)}
+
+/* ---- khởi động: lấy handle → quyền → so với file (trước khi engine đọc localStorage) ---- */
+async function libPreboot(){try{if('BroadcastChannel' in window){LIB.bc=new BroadcastChannel('fc2-lib');LIB.bc.onmessage=e=>libMsg(e.data)}}catch(e){}
+ const m=libMeta();LIB.rev=m.rev|0;LIB.at=m.at||'';LIB.dirty=!!m.dirty;
+ if(!LIB.api){LIB.state='na';return}
+ try{const hd=await libKv.get('h');if(!hd){LIB.state='none';return}LIB.h=hd;LIB.name=hd.name||LIBF;
+  let p='prompt';try{p=await hd.queryPermission({mode:'readwrite'})}catch(e){}LIB.perm=p;libLock();
+  if(p!=='granted'){LIB.state='perm';return}
+  await libSyncFromFile('boot')}catch(e){LIB.state=LIB.h?'err':'none';LIB.err=String(e&&e.message||e).slice(0,90)}}
+function libAfterBoot(){libPill();if(LIB.pend==='conflict')libConflict();else if(LIB.pend==='bad')libBadFile();LIB.pend=null;
+ if(LIB.state==='none')setTimeout(()=>{if(LIB.state==='none')LIB.tc=toast('Keep your data safe: save everything to one .json file on this computer',{act:'Choose file…',fn:libChoose,ms:9000})},900);
+ else if(LIB.state==='perm')setTimeout(()=>{if(LIB.state==='perm')LIB.tc=toast('Chrome asks once per visit before writing to '+LIB.name,{act:'Continue saving',fn:libGrant,ms:12000})},900);
+ if(LIB.dirty)libSoonNow()}
+/* ---- chỉ một tab được ghi: Web Locks + BroadcastChannel ---- */
+function libLock(){if(LIB.lockReq||!navigator.locks||!navigator.locks.request)return;LIB.lockReq=true;
+ navigator.locks.request('fc2-lib-writer',{ifAvailable:true},lk=>{if(lk){LIB.ro=false;return new Promise(()=>{})}
+  LIB.ro=true;libPill();navigator.locks.request('fc2-lib-writer',()=>{LIB.ro=false;libPill();toast('This tab now saves to '+LIB.name);if(LIB.perm==='granted')libSyncFromFile('lock');return new Promise(()=>{})}).catch(()=>{});return null}).catch(()=>{})}
+let libMsgShown=false;
+function libMsg(d){if(!d||d.t!=='saved')return;if(LIB.ro&&!libMsgShown){libMsgShown=true;toast('Another tab saved to '+(LIB.name||'the file')+'. Reload this tab to see its changes.',{act:'Reload',fn:()=>location.reload(),ms:9000})}}
+/* ---- ghi ngay khi rời tab / chuyển cửa sổ (localStorage là lớp dự phòng nếu chưa kịp) ---- */
+function libFlushNow(){if(!libLive())return;try{if(typeof ST!=='undefined'&&ST&&SLUG){clearTimeout(saveT);save()}}catch(e){}if(LIB.dirty||LIB.tm){clearTimeout(LIB.tm);LIB.tm=0;libWrite('hide')}}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)libFlushNow()});addEventListener('pagehide',libFlushNow);addEventListener('blur',()=>{if(LIB.dirty)libFlushNow()});
+
+/* ---- chọn / mở / ngắt file ---- */
+const LIBTY=[{description:'Flashcard data (.json)',accept:{'application/json':['.json']}}];
+function libChoose(){if(!LIB.api){libPanel();return}
+ dialog({title:'Save file',body:h('div',{class:'dlg-b'},h('p',null,'Everything — decks, progress, edits, links, exams, images — is saved automatically to ONE .json file on this computer. It survives closing Chrome, clearing browser data and reinstalling.'),
+   h('p',null,h('b',null,'Create new file'),' — the first time on this computer. ',h('b',null,'Open existing file'),' — you already have one (after reinstalling, or synced from another device): its data replaces what this browser has (kept as a snapshot).')),
+  buttons:[{label:'Cancel'},{label:'Open existing file…',fn:libOpenExisting},{label:'Create new file…',primary:true,fn:libCreate}]})}
+async function libCreate(){let hd;try{hd=await window.showSaveFilePicker({suggestedName:LIBF,types:LIBTY})}catch(e){if(!e||e.name!=='AbortError')toast('Could not create the file: '+(e&&e.message||e));return}await libAttach(hd,'new')}
+async function libOpenExisting(){let hd;try{[hd]=await window.showOpenFilePicker({multiple:false,types:LIBTY})}catch(e){if(!e||e.name!=='AbortError')toast('Could not open the file: '+(e&&e.message||e));return}
+ let p='prompt';try{p=await hd.requestPermission({mode:'readwrite'})}catch(e){}if(p!=='granted'){toast('Chrome did not allow writing to this file');return}
+ let txt='';try{txt=await(await hd.getFile()).text()}catch(e){toast("Couldn't read the file");return}
+ if(txt.trim()){let j=null;try{j=JSON.parse(txt.replace(/^\uFEFF/,''))}catch(e){}
+  if(!j||j.fmt!=='fc-lib'){toast(j&&Array.isArray(j.cards)?'That is a deck, not a save file — add it with Settings → Deck → Import .json':j&&j.fmt==='fc-pack'?'That is a pack from prompt B / C — use Paste deck code or Import .json':'That file is not a flashcard save file (fc-lib). It was not changed.',{ms:6000});return}}
+ await libAttach(hd,txt.trim()?'open':'new')}
+function libTc(){if(LIB.tc){try{LIB.tc()}catch(e){}LIB.tc=null}}
+async function libAttach(hd,how){libTc();let kept=true;try{await libKv.set('h',hd)}catch(e){kept=false}
+ LIB.h=hd;LIB.name=hd.name||LIBF;LIB.perm='granted';LIB.block=false;LIB.lastMod=0;LIB.err='';libLock();libMetaSet({name:LIB.name});
+ if(!kept)toast('This browser could not remember the file (IndexedDB blocked) — it is used until the tab closes',{ms:6000});
+ if(how==='new'){await libSnap('browser data when the file was created');LIB.rev=Math.max(LIB.rev|0,libMeta().rev|0);LIB.dirty=true;LIB.state='ok';const ok=await libWrite('new');if(ok)toast('Saving to '+LIB.name+' — every change is written automatically');return}
+ await libSyncFromFile('open',{force:true,quiet:true});toast('Connected to '+LIB.name+' — its data is loaded')}
+async function libGrant(){if(!LIB.h){libChoose();return}let p='denied';try{p=await LIB.h.requestPermission({mode:'readwrite'})}catch(e){}LIB.perm=p;
+ if(p==='granted'){libTc();LIB.state='ok';libLock();await libSyncFromFile('grant');if(LIB.state==='ok')toast('Saving to '+LIB.name+' again')}else{LIB.state='perm';toast('No permission yet — data stays in this browser for now')}libPill()}
+async function libDisconnect(){try{await libKv.del('h')}catch(e){}clearTimeout(LIB.tm);LIB.tm=0;LIB.h=null;LIB.perm='';LIB.block=false;LIB.state=LIB.api?'none':'na';libMetaSet({rev:0,at:'',name:''});LIB.rev=0;libPill();toast('Disconnected — data stays in this browser')}
+async function libExport(){const lib=await libBuild();lib.at=new Date().toISOString();download('du-lieu-'+today().replace(/-/g,'')+'.json',JSON.stringify(lib));toast('Library exported — Import .json (or Open existing file) brings everything back')}
+/* fc-lib nhập bằng Import .json / dán = khôi phục toàn bộ */
+function libImportFlow(j){const nd=Object.keys(j.decks||{}).length,ne=Object.keys(j.bank||{}).length;
+ dialog({title:'Restore the whole library?',body:'This is a full save file ('+nd+' deck'+(nd===1?'':'s')+', '+ne+' exam'+(ne===1?'':'s')+', revision '+(j.rev||0)+', saved '+whenS(j.at)+'). Everything in this browser is replaced by it; the current state is kept as a snapshot.',
+  buttons:[{label:'Cancel'},{label:'Restore everything',primary:true,fn:async()=>{await libSnap('before importing a library');await libLoad(j);LIB.dirty=true;libMetaSet({dirty:true});libReloadApp(true);libSoonNow();toast('Library restored')}}]})}
+
+/* ---- trạng thái trên thanh trên (thay dòng saved ✓ / temporary của A8) ---- */
+function libStatus(){const nm=LIB.name||LIBF,s=LIB.state;
+ if(s==='na')return{k:'na',t:'Browser only',tip:"This browser can't write files on disk (no File System Access API — e.g. Firefox, phones). Data stays in this browser: use Settings → Storage → Export library to keep a copy."};
+ if(s==='boot')return{k:'na',t:'…',tip:'Starting'};
+ if(s==='none')return{k:'none',t:'Choose save file',tip:'Save everything automatically to one .json file on this computer'};
+ if(s==='perm')return{k:'warn',t:'Click to keep saving',tip:'Chrome needs your OK to write to '+nm+' again (Allow, or “Allow on every visit”). Until then data stays in this browser.'};
+ if(LIB.ro)return{k:'ro',t:'Read-only tab',tip:'Another tab of this engine is saving to '+nm+'. Changes here stay in the browser.'};
+ if(s==='conflict')return{k:'warn',t:'Choose a version',tip:'The file and this browser both changed — click to choose which one to keep'};
+ if(s==='ext')return{k:'warn',t:'File changed outside',tip:nm+' was changed by another program or device — click to load it or overwrite it'};
+ if(s==='err')return{k:'err',t:'File error',tip:'Could not use '+nm+': '+LIB.err};
+ if(LIB.writing||(!LIB.okAt&&(LIB.dirty||LIB.tm)))return{k:'busy',t:'Saving…',tip:'Writing to '+nm};
+ const pend=LIB.dirty||LIB.tm;
+ return{k:pend?'ok pend':'ok',t:'Saved to file ✓ '+(LIB.okAt?hm(LIB.okAt):''),tip:(pend?'New changes are written within 2 s. Last save: ':'All changes are in '+nm+' — ')+(LIB.at?'revision '+LIB.rev+', '+whenS(LIB.at):'')}}
+let libPR=0;function libPill(){if(libPR)return;libPR=requestAnimationFrame(()=>{libPR=0;libPillNow()})}
+function libPillNow(){const bar=$('#barMain');if(!bar)return;let b=$('#libst');if(!b){b=h('button',{class:'libst',id:'libst',type:'button',onclick:libPillClick});bar.append(b)}
+ const s=libStatus();b.className='libst '+s.k;b.textContent='';b.append(h('i',{class:'libd','aria-hidden':'true'}),h('span',{class:'libt'},s.t));b.title=s.tip;b.setAttribute('aria-label',s.t+'. '+s.tip)}
+function libPillClick(){const s=LIB.state;if(s==='perm'){libGrant();return}if(s==='none'){libChoose();return}if(s==='conflict'){libConflict();return}
+ if(s==='ext'){LIB.extOpen=false;LIB.h.getFile().then(libExternal,libFail);return}libPanel()}
+function setSaved(s){const el=$('#saved');if(!el)return;if(/^temporary/.test(s)&&LIB.h&&LIB.perm==='granted')s='kept in memory · written to file';el.textContent=s;el.classList.toggle('ok',s==='saved ✓')}
+/* ---- Settings → Storage ---- */
+function libSec(sec,it){const s=libStatus();return sec('Storage',it(LIB.h?'Save file: '+LIB.name:'Save file',libPanel,{val:s.t}),
+ LIB.api&&!LIB.h?it('Choose save file…',libChoose):null,LIB.h&&LIB.perm!=='granted'?it('Continue saving to '+LIB.name,libGrant):null,
+ libLive()?it('Save now',()=>libWrite('manual').then(ok=>ok&&toast('Saved to '+LIB.name))):null,it('Export library (.json)',libExport))}
+function libPanel(){const body=h('div',{class:'libp'});let closeD=null;
+ const btn=(l,fn,o={})=>h('button',{class:'btn sm'+(o.pri?' pri':'')+(o.danger?' danger':''),type:'button',onclick:async()=>{await fn();draw()}},l);
+ const draw=async()=>{const s=libStatus(),snaps=await libSnaps().catch(()=>[]);body.textContent='';
+  body.append(h('div',{class:'libp-s '+s.k},h('i',{class:'libd'}),h('b',null,s.t),h('span',null,s.tip)),
+   LIB.h?h('div',{class:'libp-g'},[['File',LIB.name],['Size',LIB.size?kb(LIB.size):'—'],['Revision',String(LIB.rev|0)],['Last saved',LIB.at?whenS(LIB.at):'—']].map(([k,v])=>h('div',null,h('span',null,k),h('b',null,v)))):null,
+   h('div',{class:'libp-a'},
+    LIB.api?(LIB.h?[libLive()?btn('Save now',()=>libWrite('manual'),{pri:true}):null,LIB.perm!=='granted'?btn('Continue saving',libGrant,{pri:true}):null,btn('Change file…',()=>{closeD&&closeD();libChoose()}),btn('Disconnect',libDisconnect,{danger:true})]
+     :[btn('Choose save file…',()=>{closeD&&closeD();libChoose()},{pri:true})]):null,
+    btn('Export library (.json)',libExport),btn('Import…',()=>{closeD&&closeD();pickFile()})),
+   h('div',{class:'mc-l'},'Snapshots · newest first (kept in this browser, '+LIBSNAP+' max)'),
+   snaps.length?h('div',{class:'libp-l'},snaps.map(sn=>h('div',{class:'libp-r'},h('div',null,h('b',null,whenS(sn.at)),h('span',null,sn.why+' · '+kb(sn.n)+(sn.rev?' · rev '+sn.rev:''))),
+    h('span',{class:'sp'}),h('button',{class:'btn sm',type:'button',onclick:()=>{closeD&&closeD();libRestoreSnap(sn)}},'Restore'),
+    h('button',{class:'btn sm',type:'button',onclick:()=>download('snapshot-'+new Date(sn.at).toISOString().slice(0,16).replace(/[:T]/g,'')+'.json',sn.txt)},'Download')))):h('div',{class:'brk-s'},'No snapshots yet — one is taken on the first save each day, before every merge / import and before loading a file.'),
+   h('p',{class:'libp-n'},LIB.api?'How it works: every change goes to the browser at once and to the file 2 s later (and when you leave the tab). On the next visit the newer of file and browser wins; if both changed you choose. Only one tab writes at a time. Engine '+APPV+' ↔ prompt B6 ↔ prompt C2.'
+    :'This browser cannot write files directly. Export the library now and then; Import .json (or Open existing file in Chrome / Edge on a computer) brings everything back. Engine '+APPV+' ↔ prompt B6 ↔ prompt C2.'))};
+ closeD=dialog({title:'Storage',body,wide:true,buttons:[{label:'Close',primary:true}]});draw()}
+function libRestoreSnap(sn){dialog({title:'Restore this snapshot?',body:'Everything in this browser'+(LIB.h?' and in '+LIB.name:'')+' is replaced by the snapshot from '+whenS(sn.at)+' ('+sn.why+'). The current state is kept as a new snapshot first.',
+ buttons:[{label:'Cancel'},{label:'Restore',primary:true,fn:async()=>{let lib;try{lib=JSON.parse(sn.txt)}catch(e){toast('This snapshot is damaged');return}await libSnap('before restoring a snapshot');await libLoad(lib);LIB.dirty=true;libMetaSet({dirty:true});libReloadApp(true);libSoonNow();toast('Snapshot restored')}}]})}
+
+/* ================= v9 · NHẬP: phong bì fc-pack (B6 / C2) · JSON trần B3–B5 / C1 · file fc-lib (= khôi phục) ================= */
+function packUnwrap(j){if(!j||j.fmt!=='fc-pack'||!j.data||typeof j.data!=='object')return null;
+ if(j.base_rev!=null&&LIB.rev&&+j.base_rev<LIB.rev)setTimeout(()=>toast('This pack was made from save-file revision '+j.base_rev+' (now '+LIB.rev+'). Merging is still safe — nothing is deleted.',{ms:6500}),500);
+ const kind=['deck','pack','bank'].includes(j.kind)?j.kind:Array.isArray(j.data.q)?'bank':j.data.pk?'pack':'deck';return{kind,data:j.data,by:String(j.by||''),slug:String(j.slug||'')}}
+function routeImport(j,src){if(!j||typeof j!=='object'){toast('Nothing to import');return}
+ if(Array.isArray(j)){if(j.some(x=>x&&(x.fmt==='fc-exam'||Array.isArray(x.q)||(x.fmt==='fc-pack'&&x.kind==='bank'))))bkImport(JSON.stringify(j));else toast('Not a deck, an exam or a save file');return}
+ if(j.fmt==='fc-lib'){libImportFlow(j);return}
+ const p=packUnwrap(j);if(p){if(p.kind==='bank'){bkImport(JSON.stringify(p.data));return}j=p.data}
+ if(j.fmt==='fc-exam'||Array.isArray(j.q)||Array.isArray(j.exams)){bkImport(JSON.stringify(j));return}
+ if(Array.isArray(j.cards)){deckRoute(j);return}
+ toast('Not a deck, an exam or a save file')}
+function deckRoute(j){const nd=normDeck(j);if(nd.slug!==SLUG&&CAT.list.some(x=>x.slug===nd.slug))switchDeck(nd.slug);mergeFlow(j)}
+async function onFile(file){if(!file)return;let txt;try{txt=await file.text()}catch(e){toast("Couldn't read the file");return}let j;try{j=JSON.parse(txt.replace(/^\uFEFF/,''))}catch(e){toast('Not a valid JSON file');return}
+ if(j&&!Array.isArray(j)&&Array.isArray(j.cards)&&!j.fmt){onFile8(file);return}routeImport(j,'file')}
+function openPasteDeck(){if(!ST)return;const ta=h('textarea',{class:'pd-ta',spellcheck:'false','aria-label':'Deck code',placeholder:'Paste the code from prompt B6 here — {"fmt":"fc-pack","kind":"deck",…}  (older {"v":8,"cards":[…]} from B3–B5 works too; an exam pack from C2 goes to the exam bank)'}),err=h('div',{class:'pd-err',role:'alert'});
+ const go=()=>{let j;try{j=extractDeck(ta.value)}catch(e){err.textContent=e.message;return false}err.textContent='';close();if(j&&j.fmt)routeImport(j,'paste');else deckRoute(j);return true};
+ const body=h('div',{class:'pd'},h('p',{class:'mg-n'},'Paste the code produced by prompt B6 (a whole deck or a pack for new chapters) — older codes from B3–B5 work too. It is merged into the deck — offline. A snapshot is taken first.'),ta,err,
+  h('div',{class:'dlg-f'},h('button',{class:'btn',type:'button',onclick:()=>close()},'Cancel'),h('button',{class:'btn pri',type:'button',onclick:go},'Check & merge…')));
+ ta.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&(e.code==='Enter'||e.code==='NumpadEnter')){e.preventDefault();e.stopPropagation();go()}});
+ const close=dialog({title:'Paste deck code',body,wide:true});setTimeout(()=>ta.focus(),30)}
+/* ảnh chụp trước mỗi lần gộp gói */
+function mergeApply(nd,plan,o){libSnap('before merging into “'+(D&&D.title||'deck')+'”');return mergeApply8(nd,plan,o)}
+
+
+/* ================= v9 · MULTIPLE CHOICE: tuỳ chọn gập trong nút ⚙ Settings · LEARN / EXAM viết hoa, mỗi ô một màu ================= */
+const MC9={cfg:false},BK9={cfg:false};
+function keSeg(seg){if(!seg)return;seg.classList.add('ke9');const bs=seg.querySelectorAll('button');if(bs[0])bs[0].classList.add('k-learn');if(bs[1])bs[1].classList.add('k-exam')}
+/* nút gạt: bấm mở · bấm lần nữa = lưu (đã lưu ngay khi đổi) và gập lại */
+function cfgWrap(state,id,nodes,sumText){const inner=h('div',{class:'ms-cfg-in'},nodes),panel=h('div',{class:'ms-cfg'+(state.cfg?' open':''),id,role:'region','aria-label':'Settings'},inner);
+ if(!state.cfg)panel.setAttribute('inert','');
+ const sum=h('span',{class:'cfg-s'},sumText||'');
+ const btn=h('button',{class:'btn cfg9'+(state.cfg?' on':''),type:'button','aria-expanded':String(state.cfg),'aria-controls':id,title:'Show / hide the settings — changes are saved as you make them',onclick:()=>{state.cfg=!state.cfg;
+   btn.classList.toggle('on',state.cfg);btn.setAttribute('aria-expanded',String(state.cfg));panel.classList.toggle('open',state.cfg);if(state.cfg)panel.removeAttribute('inert');else{panel.setAttribute('inert','');saveSoon();cfgSaved(btn)}}},
+  h('span',{class:'gi','aria-hidden':'true'},'⚙'),h('span',{class:'cfg-l'},'Settings'),sum,h('span',{class:'car','aria-hidden':'true'},'▾'));
+ return{btn,panel,sum}}
+function cfgSaved(btn){const s=h('span',{class:'cfg-ok','aria-hidden':'true'},'✓ saved');btn.append(s);announce('Settings saved');setTimeout(()=>s.remove(),1300)}
+function mcCfgSum(){const c=rawXC(),k=mcKieu(),n=qCount(),lock=unitLocked();
+ return[ST.set.q?qToks(ST.set.q).length+' filter'+(qToks(ST.set.q).length>1?'s':''):'whole deck',n+' card'+(n===1?'':'s'),lock||c.n==='all'?'all questions':c.n+' questions',c.types.length+' question type'+(c.types.length>1?'s':''),c.shu?'shuffled':'in order',c.sel==='weak'&&!lock&&c.n!=='all'?'weak first':null,k==='thi'?(c.time?c.time+' s / question':'no timer'):null,c.sync?'sync on':'sync off'].filter(Boolean).join(' · ')}
+function renderSetup(){renderSetup8();const card=$('#mc .mc-card.ms');if(!card)return;keSeg(card.querySelector('.ms-top .seg.mseg:not(.bk-src)'));
+ const secs=[...card.children].filter(n=>n.classList&&n.classList.contains('ms-sec'));if(!secs.length)return;
+ const w=cfgWrap(MC9,'msCfg',[],mcCfgSum());secs[0].before(w.btn);w.btn.after(w.panel);secs.forEach(s=>w.panel.firstChild.append(s));
+ const st=card.querySelector('.end-a .btn.pri');if(st)st.classList.add('go9')}
+/* ô Learn / Exam trong lúc làm đề của kho đề */
+function bxRender(){if(BX.P&&BX.id&&XI&&XI.m[BX.id]&&XI.m[BX.id].t)BX.P.title=XI.m[BX.id].t;bxRender8();keSeg($('#mc .bx-mode'))}
+
+/* ================= v9 · KHO ĐỀ: bảng nhiều hàng · tên sửa tại chỗ · ★ · ghi chú · vòng tiến độ hai cung (★ theo chiều kim đồng hồ, câu thường ngược chiều) ================= */
+function bkSum(){const I=xiLoad();let q=0,st=0,dn=0,sc=[],sq=0,sa=0;I.o.forEach(id=>{const m=I.m[id];q+=m.n||0;sq+=m.ns||0;if(m.star)st++;if(m.done)dn++;if(m.sum&&m.sum.ck)sc.push(m.sum.ok/m.sum.ck);if(m.sum&&m.sum.as)sa+=m.sum.as});
+ return{n:I.o.length,q,st,dn,sq,sa,avg:sc.length?Math.round(100*sc.reduce((a,b)=>a+b,0)/sc.length):null}}
+function bkRender(){const root=$('#mc');if(!root)return;root.textContent='';document.body.classList.remove('mc-exopen','mc-dock','mc-nav');BX.view='list';flameShow();
+ const I=xiLoad(),S_=bkSum();BX.sel=clamp(BX.sel,0,Math.max(0,I.o.length-1));
+ const stats=h('div',{class:'bk-sum'},[[S_.n,'exams'],[S_.q,'questions'],[S_.sq?S_.sa+'/'+S_.sq:'—','★ key questions done'],[S_.st,'★ starred exams'],[S_.dn,'✓ done'],[S_.avg==null?'—':S_.avg+'%','average score']].map(([v,l])=>h('div',{class:'bk-k'},h('b',null,String(v)),h('span',null,l))));
+ const legend=h('div',{class:'bk-lg'},bkRingEl({n:4,ns:1,sum:{as:1,au:2}}),h('div',null,h('b',null,'Progress ring'),h('p',null,'Gold = ★ key questions, filling clockwise from the top. Blue = the other questions, filling counter-clockwise. The two arcs split the circle in the same ratio as the questions.')));
+ const w=cfgWrap(BK9,'bkCfg',[stats,legend,h('p',{class:'brk-s bk-hint'},'Click a name to rename it · ★ star · note · ✓ done · ▶ or Enter opens · right-click to reorder, export or delete · exam packs from prompt C2 (or older C1 code) go here')],S_.n+' exam'+(S_.n===1?'':'s')+' · '+S_.q+' questions');
+ const head=h('div',{class:'mc-card ms bk-h'},h('div',{class:'ms-top'},h('div',{class:'mc-h'},'Exam bank'),srcSeg()),
+  h('div',{class:'bk-act'},h('button',{class:'btn pri',type:'button',onclick:()=>bkImport()},'Import exam…'),w.btn),w.panel);
+ const list=h('div',{class:'bk-l bk9',role:'table','aria-label':'Exams'},I.o.length?h('div',{class:'bk-hd',role:'row'},h('span',{role:'columnheader','aria-label':'Star'},'★'),h('span',{role:'columnheader'},'Exam'),h('span',{role:'columnheader'},'Progress'),h('span',{role:'columnheader','aria-label':'Note'},'Note'),h('span',{role:'columnheader','aria-label':'Done'},'✓'),h('span',{role:'columnheader','aria-label':'Open'})):null,I.o.map((id,i)=>bkRow(id,i)));
+ if(!I.o.length)list.append(h('div',{class:'bk-empty'},h('b',null,'No exams yet'),h('p',null,'Run prompt C2 with an exam paper (answers optional): it returns an exam pack with answers, explanations and ★ key questions of each type. Import it here.')));
+ root.append(h('div',{class:'mcol bk'},head,list));wireBkList(list);I.o.forEach(id=>{const m=I.m[id];if(m&&m.sum&&m.sum.ans&&m.sum.as==null)bkFill(id)})}
+function bkRingData(m){const n=Math.max(0,m.n|0),ns=Math.min(Math.max(0,m.ns|0),n),nu=n-ns,s=m.sum||{};let as=s.as,au=s.au;
+ if(as==null){const t=Math.min(s.ans||0,n);as=0;au=Math.min(t,nu);as=Math.min(ns,t-au)}as=clamp(as|0,0,ns);au=clamp(au|0,0,nu);return{n,ns,nu,as,au,tot:as+au}}
+function bkRingEl(m){const d=bkRingData(m),NS='http://www.w3.org/2000/svg',R=15,Cc=2*Math.PI*R,svg=document.createElementNS(NS,'svg');svg.setAttribute('viewBox','0 0 40 40');svg.setAttribute('class','bk-ring');svg.setAttribute('aria-hidden','true');
+ const arc=(cls,len,ccw)=>{const c=document.createElementNS(NS,'circle');c.setAttribute('cx','20');c.setAttribute('cy','20');c.setAttribute('r',String(R));c.setAttribute('class',cls);
+  c.setAttribute('stroke-dasharray',Math.max(0,len).toFixed(2)+' '+(Cc+1).toFixed(2));c.setAttribute('transform',ccw?'translate(40 0) scale(-1 1) rotate(-90 20 20)':'rotate(-90 20 20)');return c};
+ const gap=d.ns&&d.nu?1.4:0,Ls=d.n?Cc*d.ns/d.n:0,Lu=d.n?Cc*d.nu/d.n:0;
+ if(!d.n)svg.append(arc('tr',Cc,false));
+ if(d.ns)svg.append(arc('tr s',Ls-gap,false));if(d.nu)svg.append(arc('tr u',Lu-gap,true));
+ if(d.ns&&d.as)svg.append(arc('fl s',(Ls-gap)*d.as/d.ns,false));if(d.nu&&d.au)svg.append(arc('fl u',(Lu-gap)*d.au/d.nu,true));
+ if(d.ns&&d.nu){const t=document.createElementNS(NS,'line');t.setAttribute('x1','20');t.setAttribute('x2','20');t.setAttribute('y1','1.2');t.setAttribute('y2','8.8');t.setAttribute('class','tk');svg.append(t)}
+ const box=h('span',{class:'bk-rw'},svg,h('span',{class:'bk-rn'},h('b',null,String(d.tot)),h('i',null,'/'+d.n)));
+ box.title=d.n?'Answered '+d.tot+' of '+d.n+(d.ns?' · ★ key '+d.as+'/'+d.ns:'')+(d.nu?' · other '+d.au+'/'+d.nu:''):'No questions';return box}
+function bkRow(id,i){const m=XI.m[id],s=m.sum||null,pct=s&&s.ck?Math.round(100*s.ok/s.ck):null;
+ const ib=(cls,on,label,svg)=>{const b=h('button',{class:'bk-ib '+cls+(on?' on':''),type:'button','aria-pressed':String(!!on),'aria-label':label,title:label});b.innerHTML=svg;return b};
+ const ring=bkRingEl(m);ring.setAttribute('role','cell');
+ return h('div',{class:'bk-r'+(m.done?' done':'')+(i===BX.sel?' kf':''),role:'row',dataset:{id},tabindex:'-1'},
+  h('span',{role:'cell',class:'bk-c0'},ib('st',m.star,m.star?'Unstar':'Star this exam',SV8.star)),
+  h('div',{class:'bk-main',role:'cell'},h('span',{class:'bk-t',title:'Click to rename',tabindex:'0'},m.t),
+   h('div',{class:'bk-s'},[m.course,(m.n||0)+' questions',m.ns?m.ns+' ★ key':'',m.ng?m.ng+' practice':'',pct!=null?pct+'% correct':''].filter(Boolean).join(' · '))),
+  ring,h('span',{role:'cell'},ib('nt',!!m.note,m.note?'Note: '+m.note.slice(0,80):'Add a note',SV9.note)),
+  h('span',{role:'cell'},ib('dn',m.done,m.done?'Mark as not done':'Mark as done',SV8.done)),
+  h('span',{role:'cell'},h('button',{class:'bk-go',type:'button','aria-label':'Open '+m.t,title:'Open (Enter)'},'▶')))}
+const SV9={note:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.2 3.4h8.2l3.4 3.4v13.8H6.2z"/><path d="M14.4 3.4v3.4h3.4"/><path class="ln" d="M8.7 10.6h6.6M8.7 13.4h6.6M8.7 16.2h4.4"/></svg>'};
+function wireBkList(list){list.addEventListener('click',e=>{const r=e.target.closest('.bk-r');if(!r)return;const id=r.dataset.id,m=XI.m[id];if(!m)return;
+  if(e.target.closest('.bk-ti'))return;
+  if(e.target.closest('.bk-ib.st')){m.star=!m.star;xiSave();bkPatch(id,'st');return}
+  if(e.target.closest('.bk-ib.dn')){m.done=!m.done;xiSave();bkPatch(id,'dn');return}
+  if(e.target.closest('.bk-ib.nt')){bkNote(id,e.target.closest('.bk-ib'));return}
+  if(e.target.closest('.bk-t')){bkRename(id);return}
+  if(e.target.closest('.bk-go,.bk-rw,.bk-main'))bxOpen(id)});
+ list.addEventListener('dblclick',e=>{const r=e.target.closest('.bk-r');if(!r||e.target.closest('.bk-ib,.bk-ti'))return;bxOpen(r.dataset.id)});
+ list.addEventListener('keydown',e=>{const t=e.target.closest&&e.target.closest('.bk-t');if(t&&(e.code==='Enter'||e.code==='F2')){e.preventDefault();e.stopPropagation();bkRename(t.closest('.bk-r').dataset.id)}});
+ list.addEventListener('contextmenu',e=>{const r=e.target.closest('.bk-r');if(!r||e.target.closest('.bk-ti'))return;e.preventDefault();bkMenu(r.dataset.id,e.clientX,e.clientY)});
+ list.addEventListener('pointerover',e=>{const r=e.target.closest('.bk-r');if(!r||e.pointerType!=='mouse')return;const i=XI.o.indexOf(r.dataset.id);if(i>=0&&i!==BX.sel){BX.sel=i;$$('.bk-r',list).forEach((x,k)=>x.classList.toggle('kf',k===i))}})}
+function bkRename(id){const r=$(`#mc .bk-r[data-id="${CSS.escape(id)}"]`),t=r&&r.querySelector('.bk-t');if(!t||t.querySelector('input'))return;const m=XI.m[id];
+ const inp=h('input',{class:'bk-ti',type:'text',maxlength:'160',spellcheck:'false','aria-label':'Exam name'});inp.value=m.t;t.textContent='';t.append(inp);t.classList.add('ed');inp.focus();inp.select();
+ let done=false;const fin=ok=>{if(done)return;done=true;const v=inp.value.replace(/\s+/g,' ').trim();if(ok&&v&&v!==m.t){m.t=v;xiSave();announce('Renamed');if(vimo())t.animate([{color:'var(--pos)'},{color:'var(--text)'}],{duration:700})}t.classList.remove('ed');t.textContent=m.t;
+  const go=r.querySelector('.bk-go');if(go)go.setAttribute('aria-label','Open '+m.t);if(typeof tabsDraw==='function')tabsDraw()};
+ inp.addEventListener('keydown',e=>{e.stopPropagation();if(e.code==='Enter'||e.code==='NumpadEnter'){e.preventDefault();fin(true);t.focus()}else if(e.code==='Escape'){e.preventDefault();fin(false);t.focus()}});
+ inp.addEventListener('blur',()=>fin(true));inp.addEventListener('pointerdown',e=>e.stopPropagation())}
+function bkPatch(id,what){const r=$(`#mc .bk-r[data-id="${CSS.escape(id)}"]`);if(!r)return;const m=XI.m[id];
+ if(what==='st'){const b=r.querySelector('.bk-ib.st');b.classList.toggle('on',!!m.star);b.setAttribute('aria-pressed',String(!!m.star));b.title=m.star?'Unstar':'Star this exam';b.setAttribute('aria-label',b.title);if(vimo()&&m.star)b.animate([{transform:'scale(1.5) rotate(-14deg)'},{transform:'none'}],{duration:360,easing:'cubic-bezier(.3,1.6,.5,1)'})}
+ if(what==='dn'){const b=r.querySelector('.bk-ib.dn');b.classList.toggle('on',!!m.done);b.setAttribute('aria-pressed',String(!!m.done));r.classList.toggle('done',!!m.done);b.title=m.done?'Mark as not done':'Mark as done';if(vimo()&&m.done){const p=b.querySelector('.ck');p&&p.animate([{strokeDashoffset:16},{strokeDashoffset:0}],{duration:260,easing:'ease-out'})}}
+ if(what==='nt'){const b=r.querySelector('.bk-ib.nt');b.classList.toggle('on',!!m.note);b.title=m.note?'Note: '+m.note.slice(0,80):'Add a note'}
+ if(what==='ring'){const o=r.querySelector('.bk-rw');if(o){const n=bkRingEl(m);n.setAttribute('role','cell');o.replaceWith(n)}}
+ const sm=$('#mc .bk-sum');if(sm){const S_=bkSum(),v=[S_.n,S_.q,S_.sq?S_.sa+'/'+S_.sq:'—',S_.st,S_.dn,S_.avg==null?'—':S_.avg+'%'];$$('.bk-k b',sm).forEach((b,i)=>b.textContent=String(v[i]))}}
+/* đề làm trước A9: tách số câu đã làm thành ★ / thường từ tiến độ đã lưu */
+function bkFill(id){xbGet(id).then(P=>{const m=XI&&XI.m[id],st=LS.get(XK.st(id));if(!P||!m||!m.sum||!st||!st.ans)return;const A=st.ans.learn||{},E_=st.exam&&st.exam.sub?(st.ans.exam||{}):{};let as=0,au=0;
+ (P.q||[]).forEach(q=>{if((A[q.id]&&A[q.id].v)||(E_[q.id]&&E_[q.id].v)){if(q.star)as++;else au++}});m.sum.as=as;m.sum.au=au;m.ns=(P.q||[]).filter(q=>q.star).length;m.n=(P.q||[]).length;xiSave();bkPatch(id,'ring')}).catch(()=>{})}
+function bxSaveNow(){bxSaveNow8();if(!BX.S||!BX.id||!BX.P)return;const I=xiLoad(),m=I.m[BX.id];if(!m||!m.sum)return;const A=BX.S.ans.learn,E_=BX.S.exam.sub?BX.S.ans.exam:null;let as=0,au=0;
+ BX.S.ord.forEach(id=>{const q=BX.QM.get(id);if(!q)return;const a=A[id],e=E_&&E_[id];if((a&&a.v)||(e&&e.v)){if(q.star)as++;else au++}});m.sum.as=as;m.sum.au=au;m.ns=BX.P.q.filter(q=>q.star).length;m.n=BX.P.q.length;xiSave()}
+function bkMenu(id,x,y){const I=xiLoad(),i=I.o.indexOf(id),n=I.o.length,m=I.m[id];if(i<0)return;
+ pop(null,[{head:m.t},{label:'Open',kbd:'Enter',fn:()=>bxOpen(id)},{label:'Rename',kbd:'F2',fn:()=>bkRename(id)},'-',{label:'Move to top',kbd:'⇈',disabled:i===0,fn:()=>bkMove(id,0)},{label:'Move up',kbd:'↑',disabled:i===0,fn:()=>bkMove(id,i-1)},
+  {label:'Move down',kbd:'↓',disabled:i===n-1,fn:()=>bkMove(id,i+1)},{label:'Move to bottom',kbd:'⇊',disabled:i===n-1,fn:()=>bkMove(id,n-1)},'-',
+  {label:'Export .json (C2 pack)',fn:()=>xbGet(id).then(P=>{if(P)download('bank-'+id+'.json',JSON.stringify({fmt:'fc-pack',v:1,kind:'bank',slug:id,by:APPV,at:new Date().toISOString(),data:{...P,title:m.t}}));else toast('Exam data not found in this browser')})},
+  {label:'Reset progress',fn:()=>{LS.del(XK.st(id));m.sum=null;xiSave();bkRender();toast('Progress cleared')}},'-',
+  {label:'Delete exam…',danger:true,fn:()=>dialog({title:'Delete “'+m.t+'”?',body:'The exam and its progress are removed (a snapshot is kept in Settings → Storage).',buttons:[{label:'Cancel'},{label:'Delete',danger:true,fn:async()=>{await libSnap('before deleting exam “'+m.t+'”');xbDel(id);delete I.m[id];I.o=I.o.filter(x=>x!==id);xiSave();bkRender();toast('Exam deleted')}}]})}],{x,y})}
+/* nhập đề: dán mã / chọn file .json — phong bì fc-pack (C2), đề trần fc-exam (C1), mảng đề */
+function bkImport(pre){let close=null;const ta=h('textarea',{class:'mg-ta bk-ta',spellcheck:'false',placeholder:'Paste the exam code from prompt C2 here  ({"fmt":"fc-pack","kind":"bank",…} — older {"fmt":"fc-exam",…} from C1 works too)','aria-label':'Exam code'});
+ const fi=h('input',{type:'file',accept:'.json,application/json',multiple:true,hidden:true}),msg=h('div',{class:'bk-msg',role:'status'});
+ fi.addEventListener('change',async()=>{const fs=[...fi.files];fi.value='';if(!fs.length)return;const texts=[];for(const f of fs)texts.push(await f.text());ta.value=texts.length===1?texts[0]:'['+texts.map(t=>t.trim()).join(',')+']';go()});
+ let snapped=false;
+ const go=async()=>{const p=parseLoose8(ta.value);if(p.err){msg.className='bk-msg er';msg.textContent=p.err;return}
+  let arr=p.v;if(arr&&!Array.isArray(arr))arr=Array.isArray(arr.exams)?arr.exams:[arr];arr=arr.flatMap(x=>Array.isArray(x)?x:[x]);
+  const done=[],rep=[];msg.className='bk-msg';msg.textContent='Checking…';
+  for(let j of arr){const pk=packUnwrap(j);if(pk){if(pk.kind!=='bank'){rep.push(h('li',null,'A deck pack (prompt B6) — paste it with Settings → Deck → Paste deck code'));continue}j=pk.data}
+   if(j&&j.fmt==='fc-lib'){rep.push(h('li',null,'A whole save file — use Settings → Deck → Import .json to restore it'));continue}
+   if(j&&Array.isArray(j.cards)){rep.push(h('li',null,'A deck (prompt B) — paste it with Settings → Deck → Paste deck code'));continue}
+   const errs=[],P=normExam(j,errs);if(!P){rep.push(h('li',null,(j&&j.title||'Exam')+': '+errs.slice(0,3).join(' · ')));continue}
+   const tx=await examTexCheck(P,(i,n)=>{msg.textContent='Checking formulas… '+i+'/'+n});
+   if(tx.length){const bad=new Set(tx.map(s=>s.split(' · ')[0]));const keep=P.q.filter(q=>!bad.has(q.no||q.id));errs.push(...tx.slice(0,6).map(s=>'formula: '+s));if(!keep.length){rep.push(h('li',null,P.title+': '+errs.slice(0,4).join(' · ')));continue}P.q=keep}
+   if(!snapped){snapped=true;await libSnap('before importing exams')}
+   const ok=await bkStore(P);if(ok)done.push(P.title+' · '+P.q.length+' questions'+(P.q.some(q=>q.star)?' ('+P.q.filter(q=>q.star).length+' ★)':'')+(errs.length?' · skipped: '+errs.length:''));if(errs.length)rep.push(h('li',null,P.title+': '+errs.slice(0,5).join(' · ')))}
+  msg.className='bk-msg'+(done.length?' ok':' er');msg.textContent='';if(done.length)msg.append(h('div',null,'Imported: '+done.join(' | ')));if(rep.length)msg.append(h('ul',null,rep));
+  if(done.length){if(ST.set.mode==='mc'&&bkOn())bkRender();else toast('Exam imported — open it in Multiple choice → Exam bank',{act:'Open',fn:()=>{ST.set.mc.src='bank';saveSoon();if(ST.set.mode!=='mc')setMode('mc');else renderMC()}});setTimeout(()=>{if(!rep.length&&close)close()},900)}};
+ const body=h('div',{class:'bk-imp'},h('p',{class:'dlg-b'},'Exams made with prompt C2 (or C1) appear only here, in the exam bank — they never mix with your flashcards. A snapshot is taken before importing.'),ta,
+  h('div',{class:'end-a'},h('button',{class:'btn',type:'button',onclick:()=>fi.click()},'Choose .json file…'),fi,h('span',{class:'sp'}),h('button',{class:'btn',type:'button',onclick:()=>close()},'Close'),h('button',{class:'btn pri',type:'button',onclick:go},'Check & import')),msg);
+ ta.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&(e.code==='Enter'||e.code==='NumpadEnter')){e.preventDefault();e.stopPropagation();go()}});
+ close=dialog({title:'Import exam',body,wide:true});if(typeof pre==='string'&&pre){ta.value=pre;setTimeout(go,60)}else setTimeout(()=>ta.focus(),30)}
+
+/* ================= v9 · HỘP ĐIỀU HƯỚNG: câu ★ tô nhạt theo DẠNG (mỗi dạng một màu) · chú giải màu ================= */
+const STC=['#E8B04B','#4FC3B4','#B497EE','#EE8BA6','#9BCB5B','#66A9F0','#E58F5B','#D2C35A'];
+function bxSkMap(){if(BX._skP===BX.P&&BX.skc)return BX.skc;const mp=new Map();(BX.P&&BX.P.q||[]).forEach(q=>{if(q.star){const k=(q.sk||'').trim().toLowerCase()||'_';if(!mp.has(k))mp.set(k,{i:mp.size,name:(q.sk||'').trim()||'★',n:0});mp.get(k).n++}});BX.skc=mp;BX._skP=BX.P;return mp}
+function bxStarColor(q){if(!q||!q.star)return null;const e=bxSkMap().get((q.sk||'').trim().toLowerCase()||'_');return STC[(e?e.i:0)%STC.length]}
+function bxCell(i,k){const b=bxCell8(i,k),q=BX.QM.get(BX.S.ord[i]),c=bxStarColor(q);if(c){b.style.setProperty('--stc',c);b.classList.add('stc');if(q.sk)b.title='★ '+q.sk+' — '+b.title}return b}
+function bxNav(){const el=bxNav8(),mp=bxSkMap();if(mp.size){const nb=el.querySelector('.nav-b');if(nb)nb.append(h('div',{class:'nlg9',role:'note','aria-label':'Key question types'},h('div',{class:'nlg9-h'},'★ key questions by type'),
+  [...mp.values()].map(e=>h('span',{class:'nlg9-i',title:e.n+' key question'+(e.n>1?'s':'')},h('i',{style:{background:STC[e.i%STC.length]}}),e.name))))}return el}
+
+/* ================= v9 · THẺ CÔNG THỨC: Định nghĩa → Công thức → Biến số (ký hiệu · ý nghĩa · đơn vị) · bổ sung tự động cho bộ thẻ cũ ================= */
+const FXR={def:/^(dinh nghia|y nghia|dien giai|giai thich|khai niem|bang loi|phat bieu|noi dung|definition|meaning|interpretation|in words|explanation|concept|statement|idea)\b/,
+ fx:/^(cong thuc|dang|bieu thuc|phuong trinh|formula|form|equation|expression|identity)\b/,
+ vr:/^(bien so|cac bien|bien|thanh phan|cac thanh phan|ky hieu|ki hieu|variables?|components?|symbols?|notation|terms?|where)\b/};
+function fRole(c,r){const l=norm(r.l||'').replace(/[^a-z0-9 ]+/g,' ').trim(),t=String(r.t||'');
+ if(FXR.vr.test(l))return'var';if(FXR.def.test(l))return'def';if(FXR.fx.test(l)||isFormulaRow(t))return'fx';
+ const L=t.split('\n').filter(x=>x.trim());if(L.length&&L.every(x=>/^\s*•\s*\$/.test(x)))return'var';return l?'oth':(t.trim()?'def':'oth')}
+function fxAutoDef(c){const ok=s=>typeof s==='string'&&s.trim().length>12&&!isFormulaRow(s);if(ok(c.df))return c.df.trim();if(Array.isArray(c.o)&&ok(c.o[1]))return String(c.o[1]).trim();return''}
+function fxArrange(c,id,rows){const vi=(deckLang()||'').startsWith('vi'),u=ui();const R=rows.map(r=>({...r,role:fRole(c,r)}));
+ let def=R.filter(r=>r.role==='def'),fx=R.filter(r=>r.role==='fx'),vr=R.filter(r=>r.role==='var'),oth=R.filter(r=>r.role==='oth');
+ const ad=[],av=[];
+ if(u.fx9a!==false&&fx.length){
+  if(!def.length){const t=fxAutoDef(c);if(t)ad.push({fid:'a9-def',l:vi?'Định nghĩa':'Definition',t,nt:'',u:'',i:-1,role:'def',auto:1})}
+  if(!vr.length&&Array.isArray(c.v)&&c.v.length){const t=c.v.filter(v=>Array.isArray(v)&&v[0]&&/\$/.test(String(v[0]))).map(v=>'• '+String(v[0]).trim()+(v[1]?': '+String(v[1]).trim():'')).join('\n');if(t)av.push({fid:'a9-var',l:vi?'Biến số':'Variables',t,nt:'',u:'',i:-1,role:'var',auto:1})}}
+ if(u.fx9===false)return[...ad,...R,...av];
+ return[...def,...ad,...fx,...vr,...av,...oth]}
+function defsBlock(c,id){let rows=defRowsOf(c);const kf=!!(c&&c.k==='f');if(kf)rows=fxArrange(c,id,rows);
+ const stored=rows.filter(r=>!r.auto),visS=stored.filter(r=>!isDefHidden(id,r.fid)),vis=rows.filter(r=>r.auto?(visS.length>0||!stored.length):!isDefHidden(id,r.fid));
+ const allHid=defCountOf(c)>0&&!visS.length&&!viShown(c,id)&&(stored.length||c.n);
+ return h('div',{class:'dfs'+(kf?' fx9':'')},(allHid?[]:vis).map((r,i)=>dfEl(c,id,r,i===0)),
+  allHid?h('div',{class:'dfe'},STR.allHidden+' · ',h('button',{class:'lnk',type:'button','data-noflip':'1',onclick:e=>{e.stopPropagation();showAllAnim(id)}},STR.showAll)):null)}
+function dfEl(c,id,r,first){if(c&&c.k==='f'&&!r.role)r={...r,role:fRole(c,r)};
+ if(r.role==='var'){const g=varGrid(c,id,r,first);if(g)return g}
+ const el=dfEl6(c,id,r,first);if(r.role&&c&&c.k==='f')el.classList.add('r9-'+r.role);if(r.auto)dfAuto(el);return el}
+function dfAuto(el){el.classList.add('a9');let hd=el.querySelector('.df-h');if(!hd){hd=h('div',{class:'df-h'});el.prepend(hd)}
+ hd.append(h('span',{class:'a9c',title:'Filled in by the engine from this card’s own data (the deck has no such line yet — run prompt B6 with chi_bo_sung: "ct" to write it properly)'},'auto'))}
+const VUN=/\s*(?:[—–]|\s-\s|;|,)\s*(?:đơn vị|don vi|đv|unit|units|measured in)\s*[:：]?\s*(.+?)\s*\.?$/i,VUN2=/\s*\(\s*(?:đơn vị|don vi|đv|unit|units)\s*[:：]?\s*([^)]+)\)\s*\.?$/i;
+function varGrid(c,id,r,first){const lines=String(r.t||'').split('\n').map(s=>s.trim()).filter(Boolean),rows=[];let bad=0,anyU=false;
+ for(const ln of lines){const m=/^•?\s*((?:\$[^$]+\$\s*(?:,|và|and|\/|=)?\s*)+)\s*[:：]\s*(.+)$/.exec(ln);if(!m){bad++;rows.push([null,ln.replace(/^•\s*/,''),''])}
+  else{let d=m[2].trim(),u='';const um=VUN.exec(d)||VUN2.exec(d);if(um){u=um[1].trim();d=d.slice(0,um.index).trim().replace(/[,;:—–-]\s*$/,'');anyU=true}rows.push([m[1].trim().replace(/[,/=]\s*$/,''),d,u])}}
+ if(!rows.length||bad*2>rows.length)return null;
+ const grid=h('div',{class:'df-t vg'+(anyU?' u3':''),'data-tx':''},rows.map(([s,d,u])=>s==null?h('div',{class:'vg-x'},richB(d)):[h('div',{class:'vg-s'},rich(s)),h('div',{class:'vg-d'},richB(d)),anyU?h('div',{class:'vg-u'},u?rich(u):'—'):null]));
+ const el=h('div',{class:'df vg9 r9-var'+(first?' core':''),'data-fid':r.fid},(r.u||r.l)?h('div',{class:'df-h'},uChip(r.u),r.l?h('span',{class:'df-l','data-tx':''},r.l):null,anyU?h('span',{class:'vg-uh'},(deckLang()||'').startsWith('vi')?'đơn vị':'unit'):null):null,grid,r.nt?h('div',{class:'df-n','data-tx':''},richB(r.nt)):null);
+ if(r.auto)dfAuto(el);if(id&&C[id])$$('.vg-d,.vg-x',grid).forEach(x=>linkTerms(x,id));return el}
+
+/* ================= v9 · CHẠM: Touch Events (trình duyệt không huỷ giữa chừng) · thẻ đi theo ngón tay · vuốt nhanh cũng tính · tắt kéo-để-tải-lại ================= */
+function swipeAct(){} /* đường Pointer Events của v7 tắt; v9 dùng Touch Events bên dưới */
+function swipeDo(k){if(!ST||ST.set.mode!=='flash'||LAYERS.length)return;swJust=performance.now();act();
+ if(k==='R'){next();tipKey('next')}else if(k==='L'){prev();tipKey('prev')}else if(k==='D'){if(curTid()){grade(true);tipKey('known')}else if(R.slots.length)restartRound()}else{if(curTid()){flip();tipKey('flip')}}
+ buzz();const d={R:[1,0],L:[-1,0],D:[0,1],U:[0,-1]}[k];if(vimo()){const g=h('div',{class:'swh'},{R:'→',L:'←',D:'✓',U:'⟲'}[k]);document.body.append(g);g.animate([{opacity:0,transform:`translate(${-d[0]*16}px,${-d[1]*16}px)`},{opacity:.9,offset:.35},{opacity:0,transform:`translate(${d[0]*22}px,${d[1]*22}px)`}],{duration:420,easing:'ease-out'}).onfinish=()=>g.remove()}}
+(function(){const st=$('#stage');if(!st)return;let T=null,raf=0;
+ const box=()=>st.querySelector('.cards');
+ const paint=()=>{raf=0;if(!T||T.lock!=='h')return;const b=box();if(!b)return;const atS=R.i<=0&&T.dx<0,atE=R.i>=R.slots.length&&T.dx>0;b.style.transform=`translate3d(${(T.dx*(atS||atE?.22:.55)).toFixed(1)}px,0,0)`};
+ const reset=(anim)=>{const b=box();if(!b||!b.style.transform)return;const tr=b.style.transform;b.style.transform='';if(anim&&vimo())b.animate([{transform:tr},{transform:'none'}],{duration:240,easing:'cubic-bezier(.3,1.3,.5,1)'})};
+ st.addEventListener('touchstart',e=>{if(e.touches.length!==1||!ST||ST.set.mode!=='flash'){T=null;return}const t=e.target;
+  if(t.closest&&t.closest('.gr,.gr-rz,input,textarea,select,button,a,.tl,.exp,.ims,[contenteditable]'))return;
+  const p=e.touches[0],n=performance.now(),sc=t.closest&&t.closest('.dfw');T={x:p.clientX,y:p.clientY,t0:n,sy:scrollY,sc,st0:sc?sc.scrollTop:0,smp:[[n,p.clientX,p.clientY]],lock:null,dx:0}},{passive:true});
+ st.addEventListener('touchmove',e=>{if(!T)return;if(e.touches.length!==1){T=null;reset(true);return}const p=e.touches[0],n=performance.now(),dx=p.clientX-T.x,dy=p.clientY-T.y;
+  T.smp.push([n,p.clientX,p.clientY]);while(T.smp.length>2&&n-T.smp[0][0]>100)T.smp.shift();
+  if(!T.lock&&Math.hypot(dx,dy)>10)T.lock=Math.abs(dx)>Math.abs(dy)*1.15?'h':'v';T.dx=dx;if(T.lock==='h'&&vimo()&&!raf)raf=requestAnimationFrame(paint)},{passive:true});
+ st.addEventListener('touchend',e=>{if(!T)return;const s=T;T=null;if(raf){cancelAnimationFrame(raf);raf=0}const p=e.changedTouches[0],dx=p.clientX-s.x,dy=p.clientY-s.y,dt=performance.now()-s.t0;
+  const a=s.smp[0],b=s.smp[s.smp.length-1],ms=Math.max(1,b[0]-a[0]),still=performance.now()-b[0]>90,vx=still?0:(b[1]-a[1])/ms,vy=still?0:(b[2]-a[2])/ms,ax=Math.abs(dx),ay=Math.abs(dy);
+  const scrolled=Math.abs(scrollY-s.sy)>4||(s.sc&&Math.abs(s.sc.scrollTop-s.st0)>2);let k=null;
+  if(dt<1200&&ax>ay*1.15&&(ax>=48||(ax>=20&&Math.abs(vx)>=.45)))k=dx>0?'R':'L';
+  else if(dt<1200&&ay>ax*1.15&&!scrolled&&!(s.sc&&s.sc.classList.contains('dscroll'))&&(ay>=48||(ay>=20&&Math.abs(vy)>=.45)))k=dy>0?'D':'U';
+  if(k){swJust=performance.now();const bx_=box();if(bx_)bx_.style.transform='';swipeDo(k)}else{reset(true);if(Math.hypot(dx,dy)>12)swJust=performance.now()}},{passive:true});
+ st.addEventListener('touchcancel',()=>{T=null;reset(true)},{passive:true})})();
+/* ================= v9 · XOAY MÀN HÌNH / ĐỔI CỠ: dựng lại bố cục, đồ thị, vòng chế độ, danh sách sau khi khung nhìn ổn định ================= */
+function onOrient9(){try{closePop()}catch(e){}try{peekClose()}catch(e){}
+ const fix=()=>{if(!ST)return;try{setBarH();buildDial();const m=ST.set.mode;
+  if(m==='flash'){layout();if(typeof setFaceMax==='function')setFaceMax();$$('#stage .card').forEach(c=>{try{grRefit(c)}catch(e){}});if(typeof centerSel==='function')centerSel()}
+  else if(m==='edit'){RT.cache.clear();linksDirty()}else if(m==='mc'){if(bkOn())renderMC();else if(TS.view==='run')renderRun();else renderSetup()}}catch(e){}};
+ requestAnimationFrame(()=>requestAnimationFrame(fix));setTimeout(fix,380)}
+if(screen.orientation&&screen.orientation.addEventListener)screen.orientation.addEventListener('change',onOrient9);else addEventListener('orientationchange',onOrient9);
+(function(){let w0=innerWidth;const vv=window.visualViewport;const setV=()=>{const hh=vv?vv.height:innerHeight;document.documentElement.style.setProperty('--vvh',hh+'px')};setV();
+ if(vv)vv.addEventListener('resize',deb(setV,60));addEventListener('resize',deb(()=>{setV();const w=innerWidth;if((w0<720)!==(w<720)&&ST&&ST.set.mode==='mc'&&bkOn())renderMC();w0=w},140))})();
+
+/* ================= v9 · TRỢ GIÚP ================= */
+function openHelp(focus){openHelp8(focus);const box=$('.dlg .help');if(!box)return;const kr=(k,t)=>h('div',{class:'kr'},h('span',null,k.split(' ').filter(Boolean).map(x=>h('kbd',null,x.replace(/_/g,' ')))),h('span',null,t));
+ box.prepend(h('div',{class:'hv7 hv9'},h('h3',null,'New in A9 · pairs with prompt B6 and C2'),
+  kr('Top_bar Save_file','Everything — decks, progress, edits, exams, images — is written automatically to ONE .json file you choose (2 s after a change, and when you leave the tab). Survives closing Chrome, clearing browser data and reinstalling'),
+  kr('Settings → Storage','File, size, revision, last save · Save now · Change file · Disconnect · 7 snapshots (restore / download) · Export library'),
+  kr('Paste_deck_code Import_.json','Packs from prompt B6 / C2 ({"fmt":"fc-pack"}), older codes from B3–B5 / C1, or a whole save file (= restore everything)'),
+  kr('Formula_cards','Back side: Definition → Formula → Variables (symbol · meaning · unit). Older decks: a missing definition / variables line is filled from the card (marked “auto”; turn off in Settings → Display)'),
+  kr('⚙_Settings','Multiple choice and Exam bank: options fold into one button — click to open, click again to save and close. LEARN and EXAM have their own colors'),
+  kr('Exam_bank','Click a name to rename (F2) · ★ · note · ✓ · ring = questions answered: gold ★ key part fills clockwise from the top, blue for the others counter-clockwise · ▶ / Enter opens'),
+  kr('Question_list','★ key questions are tinted by question type — one color per type (legend under the list)'),
+  h('p',null,'Touch: the cards follow your finger; short quick flicks count; ↓ (Known) never triggers pull-to-refresh; turning the phone re-fits cards, graphs and lists.')))}
+
 var booted=false;
-function boot(){if(booted)return;booted=true;init();if(ST)xBootCheck()}
+function boot(){if(booted)return;booted=true;let go=false;const run=()=>{if(go)return;go=true;LIB.booted=true;LIB.mute++;try{init()}finally{LIB.mute--}if(ST)xBootCheck();libAfterBoot()};Promise.race([libPreboot().catch(()=>{}),new Promise(r=>setTimeout(r,2500))]).then(run)}
 if(mathOK())boot();else setTimeout(boot,3000);
 </script>
 </body>
