@@ -1614,7 +1614,9 @@ html.sl10{overflow-x:clip}
 .pg10 .opt.lk:hover:not(.ok):not(.bad){border-color:var(--line)}
 /* ---- thanh đầu ---- */
 .m10 .mm-p,.m10 .mm-r{max-width:864px}
-.m10 .mm-x{width:32px;padding:0;justify-content:center;font-size:20px;border-color:transparent;background:none}
+.m10 .mm-x{flex:none;gap:6px;padding:4px 12px 4px 9px;white-space:nowrap;color:var(--text);background:var(--surface);border-color:var(--line)}.m10 .mm-x:hover{background:var(--surface-2);border-color:var(--text-3)}
+.mx-a{font-size:18px;line-height:1}.mx-s{display:none}
+@media (max-width:899px){.m10 .mm-x{padding:4px 9px 4px 7px;gap:4px}.mx-t{display:none}.mx-s{display:inline}}
 .m10 .mm-c{color:var(--text);font-weight:600}
 .m10 .mm-t .g{color:#5CC98C}.m10 .mm-t .r{color:#F07A7D}
 .m10 .mm-l{font-variant-numeric:tabular-nums}.m10 .mm-l.warn{color:var(--accent);font-weight:600}
@@ -6550,7 +6552,7 @@ LƯU TRỮ VÀ TRAO ĐỔI DỮ LIỆU — khối này giống hệt nhau trong 
 4 Engine A10 nhận: gói fc-pack · JSON trần cũ của B3–B6 ({"v":8,"cards":[…]}) và C1, C2 ({"fmt":"fc-exam",…}) · cả file fc-lib (= khôi phục toàn bộ, engine hỏi trước).
 </luu_tru>
 */
-const APPV='A10',ENGV='A10.2';
+const APPV='A10',ENGV='A10.3';
 
 /* ================= v9 · LƯU TRỮ BỀN VỮNG: MỘT file .json (fmt "fc-lib") do người dùng chọn ================= */
 /* 3 lớp: file .json = bản gốc bền vững · localStorage = lớp lưu nhanh (như A8) · IndexedDB = handle file + 7 ảnh chụp */
@@ -7196,7 +7198,7 @@ function selOpt(k){const el=$('#mc .pg10 .opts');if(!el)return null;$$('.opt',el
 
 /* ---- thanh đầu: gọn — ‹ thoát · LEARN / EXAM · câu · đúng / sai · còn lại · đồng hồ · Results ---- */
 function meta10(back,kind,streak){return h('div',{class:'mc-meta bx-meta m10'},h('div',{class:'mm-p'},h('i',{class:'mm-pf'})),
-  h('div',{class:'mm-r'},h('button',{class:'btn sm quiet mm-x',type:'button','aria-label':back.t,title:back.t,onclick:back.fn},'‹'),kind,h('span',{class:'mm-c',id:'mmCount'}),h('span',{class:'mm-t',id:'mmTally'}),streak?h('span',{class:'mm-s',id:'mmStreak'}):null,h('span',{class:'sp'}),
+  h('div',{class:'mm-r'},h('button',{class:'btn sm quiet mm-x',type:'button','aria-label':back.t,title:back.t,onclick:back.fn},h('span',{class:'mx-a','aria-hidden':'true'},'‹'),h('span',{class:'mx-t'},back.l),h('span',{class:'mx-s','aria-hidden':'true'},back.s)),kind,h('span',{class:'mm-c',id:'mmCount'}),h('span',{class:'mm-t',id:'mmTally'}),streak?h('span',{class:'mm-s',id:'mmStreak'}):null,h('span',{class:'sp'}),
    h('span',{class:'mm-l',id:'mmLeft',title:'Time left',hidden:true}),h('button',{class:'clock ckb',id:'mmClock',type:'button',title:'Click: time of each session · Ctrl + S: pause',onclick:e=>clkOpen(e.currentTarget)}),
    h('button',{class:'btn sm',type:'button',title:'Question types by color',onclick:res10},'Results')))}
 function tally10(ok,bad){const tl=$('#mmTally');if(!tl)return;tl.textContent='';if(ok||bad)tl.append(h('span',{class:'g'},'✓'+ok),' ',h('span',{class:'r'},'✕'+bad))}
@@ -7217,7 +7219,7 @@ function bxRender(o={}){const root=$('#mc');if(!root||!BX.P||!BX.S){bkRender();r
   if(lock){if(key===q.a)cls+=' ok';else if(sel)cls+=' bad';else cls+=' dim8';cls+=' lk'}else if(sel)cls+=' sel';
   return h('button',{class:cls,type:'button',role:'radio','aria-checked':String(sel),'aria-disabled':lock?'true':null,onclick:()=>bxChoose(k)},h('span',{class:'no'},lock&&key===q.a?'✓':lock&&sel?'✕':key),h('div',{class:'oc bx-oc'},rich(t)))}));
  const fb=lock?bxFb(q,a):null;gl10(q,lock,card,opts,fb);
- paint10(adB,{meta:meta10({t:'Back to the exam bank',fn:bxBack},seg),page:[card,opts,fb],prim:bxPrim(id,a,lock)},o);bxMeta();
+ paint10(adB,{meta:meta10({t:'Back to the exam bank',l:'Exam bank',s:'Bank',fn:bxBack},seg),page:[card,opts,fb],prim:bxPrim(id,a,lock)},o);bxMeta();
  document.body.classList.toggle('mc-exopen',!!$('#mc .fb-d[open]')&&TS.exY!=null)}
 function bxPrim(id,a,lock){const S=BX.S,last=S.cur>=S.ord.length-1,exam=bxM()==='exam',sub=!!S.exam.sub;let lbl,dis=false;
  if(!exam&&!a.ck){lbl='Check';dis=!a.v}else if(exam&&!sub)lbl=last?'Submit':'Next';else lbl=last?'Results':'Next';
@@ -7275,7 +7277,7 @@ function renderRun(o={}){const x=ST.ex,root=$('#mc');if(!x){TS.view='setup';rend
    return h('button',{class:cls,type:'button',role:'radio','aria-checked':String(isSel),'aria-disabled':lock?'true':null,'aria-label':'Option '+(k+1),onclick:e=>xChoose(k,e.shiftKey)},h('span',{class:'no'},lock&&oid===id?'✓':lock&&isSel?'✕':String(k+1)),optBody(C[oid],q.t),isSel&&a.g?h('span',{class:'gs',title:'Guess'},'?'):null)})));
   if(a.v===-1&&!lock)page.push(h('div',{class:'idk-n'},"○ Marked “Don't know”"));
   if(lock){const fb=fbEl(x,id,a);if(typeof linkTerms==='function')$$('.fb-cd,.fb-ot',fb).forEach(n=>linkTerms(n,id));page.push(fb)}}
- paint10(adT,{meta:meta10({t:x.sub?'New session':'Back to setup',fn:xOut},h('span',{class:'mm-k '+(x.kieu==='thi'?'thi':'hoc')},x.kieu==='thi'?'Exam':'Learn'),true),page,prim:primEl(x,id,a,q)},o);fitTest(root);updMcMeta();
+ paint10(adT,{meta:meta10({t:x.sub?'New session':'Back to setup',l:x.sub?'New session':'Setup',s:x.sub?'New':'Setup',fn:xOut},h('span',{class:'mm-k '+(x.kieu==='thi'?'thi':'hoc')},x.kieu==='thi'?'Exam':'Learn'),true),page,prim:primEl(x,id,a,q)},o);fitTest(root);updMcMeta();
  document.body.classList.toggle('mc-exopen',!!$('#mc .fb-d[open]')&&TS.exY!=null);
  if(TS.fq&&q&&q.t==='typ'&&!lock){const i=$('.typ-in',root);i&&i.focus({preventScroll:true})}TS.fq=false}
 function xGo(i,o={}){const x=ST.ex;if(!x||PZ.on)return false;i=clamp(i,0,x.ord.length-1);if(i===TS.cur){if(o.dx)renderRun();nudge($('#mc .pg10'),i>=x.ord.length-1?1:-1);return false}
@@ -7509,7 +7511,8 @@ function bkDelete(id){const I=xiLoad(),m=I.m[id];if(!m)return;const n=m.sum&&m.s
   if(BX.id===id){clearInterval(BX.tick);BX.tick=0;BX.id=null;BX.P=null;BX.S=null;BX.qid=null}xbDel(id);delete I.m[id];I.o=I.o.filter(x=>x!==id);xiSave();bkRender();toast('Exam deleted')}}]})}
 STR.dialTip='Ctrl ← Flashcard ⇄ Edit · Ctrl → Matrix ⇄ List (Edit) · Ctrl ↑↓ Multiple choice · touch: swipe to turn, double-tap for Multiple choice';
 function openHelp(focus){openHelp9(focus);const box=$('.dlg .help');if(!box)return;const kr=(k,t)=>h('div',{class:'kr'},h('span',null,k.split(' ').filter(Boolean).map(x=>h('kbd',null,x.replace(/_/g,' ')))),h('span',null,t));
- box.prepend(h('div',{class:'hv7 hv10'},h('h3',null,'New in A10.2 · pairs with prompt B7 and C3'),
+ box.prepend(h('div',{class:'hv7 hv10'},h('h3',null,'New in A10.3 · pairs with prompt B7 and C3'),
+  kr('‹_Exam_bank','Top left of a test: back to the list of exams. Your answers and place are kept'),
   kr('Question_list','Calmer colors. ★ with a gold edge = key question, before and after you answer; the ★ row in Results lights up only those. Drag the left edge to resize, double-click it to reset'),
   kr('Ctrl_+_S','During a test: pause (dark screen, clock stops). Click or Space continues in a new session that starts at 00:00'),
   kr('Click_the_clock','Time of every session and the total'),
